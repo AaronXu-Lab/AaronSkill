@@ -3,9 +3,9 @@
 优先收录 Base UI 变体，并保留兼容的原生组件。
 
 - Status: `fresh`
-- Last checked: `2026-11-30T09:19:22+00:00`
-- Last successful refresh: `2026-11-25T01:21:57+00:00`
-- Discovery leads: `37`
+- Last checked: `2026-12-04T07:32:27+00:00`
+- Last successful refresh: `2026-12-04T07:32:27+00:00`
+- Discovery leads: `36`
 - Source type hint: `{'foundation': 'mixed', 'styling': 'tailwind-css'}`
 - Evidence: index metadata only; verify exact source, behavior, dependencies and license.
 
@@ -16,7 +16,6 @@
 | Badge | mixed | tailwind-css | Compact label with solid, dot, and ghost variants, Tailwind color palette, and three sizes. | [Preview](https://www.fluidfunctionalism.com/docs/badge) | [Source](https://www.fluidfunctionalism.com/r/badge.json) |
 | Banner | mixed | tailwind-css | Status message built from parts (Banner, BannerTitle, BannerDescription, BannerActions, BannerAction): 5 statuses (filled glyphs for info, success, warning and error; the icon set's outline info icon for default), low or high contrast, primary, secondary and ghost actions (the library Button) that trail a one-line banner (primary at the edge) and drop under a description (primary first), a dismiss that collapses its height, and a fixed variant that sticks full-bleed to the top of the page. | [Preview](https://www.fluidfunctionalism.com/docs/banner) | [Source](https://www.fluidfunctionalism.com/r/banner.json) |
 | Breadcrumb | mixed | tailwind-css | A trail of links to the current page with one fluid hover across every crumb. Steps can lead with an icon, open a Dropdown, or collapse behind an ellipsis. | [Preview](https://www.fluidfunctionalism.com/docs/breadcrumb) | [Source](https://www.fluidfunctionalism.com/r/breadcrumb.json) |
-| Button | radix-ui | tailwind-css | Animated button with variants (primary, secondary, tertiary, ghost), icon support, loading spinner, and fluid font-weight transitions on hover. | [Preview](https://www.fluidfunctionalism.com/docs/button) | [Source](https://www.fluidfunctionalism.com/r/button.json) |
 | Calendar | mixed | tailwind-css | Month grid on DayPicker v10 for a single day or a range: one fluid hover highlight across one or two months that follows keyboard focus, a range band that previews the end under the pointer, booked (struck through) and unavailable days, ISO week numbers, a cellSize prop and fill mode, and a direction-aware month slide. | [Preview](https://www.fluidfunctionalism.com/docs/calendar) | [Source](https://www.fluidfunctionalism.com/r/calendar.json) |
 | Card | mixed | tailwind-css | shadcn's compositional card (Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter) with the Fluid Functionalism layer: transparent substrate, weight-animated title, media/logo/feature/image slots, and a CardGroup that owns stacked, inline, and grid layouts plus 2-D fluid-hover highlighting. | [Preview](https://www.fluidfunctionalism.com/docs/card) | [Source](https://www.fluidfunctionalism.com/r/card.json) |
 | Carousel Dots | mixed | tailwind-css | Carousel dots, static or on autoplay: fluid-hover click areas, and a current pill that fills over each slide's duration. | [Preview](https://www.fluidfunctionalism.com/docs/carousel-dots) | [Source](https://www.fluidfunctionalism.com/r/carousel-dots.json) |

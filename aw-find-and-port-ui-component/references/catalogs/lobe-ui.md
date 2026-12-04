@@ -3,8 +3,8 @@
 面向 AI 应用的 React 组件库，混用 Ant Design、Base UI 与自定义实现；按具体组件核验移植成本。
 
 - Status: `fresh`
-- Last checked: `2026-11-30T09:19:22+00:00`
-- Last successful refresh: `2026-11-30T07:37:41+00:00`
+- Last checked: `2026-12-04T07:32:27+00:00`
+- Last successful refresh: `2026-12-04T07:32:27+00:00`
 - Discovery leads: `224`
 - Source type hint: `{'foundation': 'mixed', 'styling': 'antd-style'}`
 - Evidence: index metadata only; verify exact source, behavior, dependencies and license.
@@ -36,7 +36,7 @@
 | Breadcrumb | mixed | antd-style | Category: Navigation. A trail of links to the current page, with a chevron separator and router-aware links. Outline: APIs, Migrating from antd Breadcrumb, Styles, Class names. Docs: https://ui.lobehub.com/components/breadcrumb | [Preview](https://ui.lobehub.com/components/breadcrumb) | [Source](https://github.com/lobehub/lobe-ui/blob/master/src/Breadcrumb/index.ts) |
 | Breadcrumb | mixed | antd-style | Category: Navigation. Breadcrumb shows where a dashboard page sits. Ancestors can link, the current page is plain text, and an optional group name drops out on narrow screens. Outline: Styles, Class names. Docs: https://ui.lobehub.com/components/dashboard/breadcrumb | [Preview](https://ui.lobehub.com/components/dashboard/breadcrumb) | [Source](https://github.com/lobehub/lobe-ui/blob/master/src/dashboard/Breadcrumb/index.ts) |
 | Burger | mixed | antd-style | Category: Navigation. Mobile navigation toggle that opens a drawer of List items under the header, or fullscreen with large type. Outline: APIs, Migrating from v5 Burger, Styles, Class names. Docs: https://ui.lobehub.com/components/burger | [Preview](https://ui.lobehub.com/components/burger) | [Source](https://github.com/lobehub/lobe-ui/blob/master/src/Burger/index.ts) |
-| Button | mixed | antd-style | Category: General. Polished Button built on Base UI. API-compatible drop-in for antd Button core props. Outline: Outdent text, Split button, API, Migrating from `antd`'s `Button`, Styles, Class names. Docs: https://ui.lobehub.com/components/button | [Preview](https://ui.lobehub.com/components/button) | [Source](https://github.com/lobehub/lobe-ui/blob/master/src/Button/index.ts) |
+| Button | mixed | antd-style | Category: General. Polished Button built on Base UI, with shadcn-style variants. Outline: Variants, Text and ghost, Split button, API, Migrating from type and ghost, Migrating from `antd`'s `Button`, Styles, Class names. Docs: https://ui.lobehub.com/components/button | [Preview](https://ui.lobehub.com/components/button) | [Source](https://github.com/lobehub/lobe-ui/blob/master/src/Button/index.ts) |
 | ButtonGroup | mixed | antd-style | Category: Data Entry. A single choice shown as a row of joined buttons under a label, such as a billing period or a view mode. Outline: Usage, A2UI, Styles, Class names. Docs: https://ui.lobehub.com/components/button-group | [Preview](https://ui.lobehub.com/components/button-group) | [Source](https://github.com/lobehub/lobe-ui/blob/master/src/ButtonGroup/index.ts) |
 | Callout | mixed | antd-style | Category: Built-ins. A styled component to highlight important content in an MDX document with different visual styles based on the content type (info, tip, warning, error, or important). Outline: APIs, Styles, Class names. Docs: https://ui.lobehub.com/components/mdx/callout | [Preview](https://ui.lobehub.com/components/mdx/callout) | [Source](https://github.com/lobehub/lobe-ui/blob/master/src/mdx/Callout/index.mdx) |
 | Cards | mixed | antd-style | Category: Built-ins. A container component for displaying a collection of cards in an MDX document. Outline: Styles, Class names. Docs: https://ui.lobehub.com/components/mdx/cards | [Preview](https://ui.lobehub.com/components/mdx/cards) | [Source](https://github.com/lobehub/lobe-ui/blob/master/src/mdx/Cards/index.mdx) |
