@@ -2,7 +2,7 @@
 name: aw-design-system-gallery
 description: "Use when reviewing, validating, creating, or modifying design-system Gallery pages, default or comparison examples, property axes and their applicability conditions, Captions, placeholder copy, or icons created or adjusted alongside component additions or changes, even without an explicit request for a Gallery review. Not for ordinary component implementation or product copy changes that do not involve the Gallery."
 metadata:
-  version: "4.37.0"
+  version: "4.38.0"
   author: "aaron_xu"
   creation_context: "为以可控成本优化设计系统组件的 Gallery 展示，使属性轴、示例结构与目标项目事实源保持一致，并支持从局部改进渐进扩展到获授权的批量审查而创建。"
 ---
@@ -13,7 +13,7 @@ metadata:
 
 取证采用 [源码优先、必要时浏览器复核](references/verification.md#源码优先必要时浏览器复核)，复用已有测试与有效证据，不默认逐组件完整浏览器巡检。
 
-**Playground 示例必须固定使用英文。** Properties 对比沿用同一规则，适用范围和验收见[示例语言](references/gallery-examples.md#示例语言)。
+**Playground 和 Properties 的正式设计属性名固定使用小写英文。** 完整组件审查逐项核对已存在的轴，见[展示名称](references/component-api-design.md#设计属性的展示名称)。示例内容的英文规则见[示例语言](references/gallery-examples.md#示例语言)。
 
 审查或实现 Playground 交互时，按[交互归属](references/gallery-examples.md#交互归属)核对预览内的状态反馈。
 

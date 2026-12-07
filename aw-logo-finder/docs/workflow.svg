@@ -1,13 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 920" role="img" aria-labelledby="title desc">
-  <title id="title">Brand logo discovery and export workflow</title><desc id="desc">Search seven source groups, inspect authentic assets, compare candidates, wait for explicit selection and dimensions, then export and verify a lossless WebP.</desc>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#52606d"/></marker><style>.h{font:700 30px -apple-system,BlinkMacSystemFont,sans-serif;fill:#17212b}.l{font:600 18px -apple-system,BlinkMacSystemFont,sans-serif;fill:#17212b;text-anchor:middle}.d{font:400 14px -apple-system,BlinkMacSystemFont,sans-serif;fill:#52606d;text-anchor:middle}.b{fill:#fff;stroke:#9eacb8;stroke-width:2}.x{fill:#edf6ff;stroke:#287bbb;stroke-width:2}.q{fill:#fff7e6;stroke:#c98312;stroke-width:2}.s{fill:#fff0ef;stroke:#c94b43;stroke-width:2}.g{fill:#edf9f1;stroke:#2e8b54;stroke-width:2}.p{fill:none;stroke:#52606d;stroke-width:2.5;marker-end:url(#a)}</style></defs>
-  <rect width="1200" height="920" fill="#f7f9fb"/><text class="h" x="600" y="48" text-anchor="middle">AW Logo Finder</text>
-  <rect class="b" x="420" y="80" width="360" height="64" rx="14"/><text class="l" x="600" y="108">Resolve brand identity</text><text class="d" x="600" y="130">Company · product · current mark</text><path class="p" d="M600 144V190"/>
-  <rect class="x" x="420" y="190" width="360" height="70" rx="14"/><text class="l" x="600" y="220">Search all seven sources</text><text class="d" x="600" y="244">Official · 3 logo sites · 3 app stores</text>
-  <path class="p" d="M600 260V310"/><rect class="x" x="420" y="310" width="360" height="70" rx="14"/><text class="l" x="600" y="340">Inspect original assets</text><text class="d" x="600" y="364">Identity · size · ratio · watermark</text>
-  <path class="p" d="M600 380V430"/><rect class="x" x="420" y="430" width="360" height="70" rx="14"/><text class="l" x="600" y="460">Compare and recommend</text><text class="d" x="600" y="484">Account for every source</text>
-  <path class="p" d="M600 500V545"/><polygon class="q" points="600,545 790,605 600,665 410,605"/><text class="l" x="600" y="601">Candidate and size confirmed?</text><text class="d" x="600" y="625">Explicit user gate</text>
-  <path class="p" d="M790 605H850"/><rect class="s" x="850" y="570" width="300" height="70" rx="14"/><text class="l" x="1000" y="600">Wait for confirmation</text><text class="d" x="1000" y="622">Do not convert or resize</text>
-  <path class="p" d="M600 665V710"/><rect class="x" x="420" y="710" width="360" height="70" rx="14"/><text class="l" x="600" y="740">Prepare lossless WebP</text><text class="d" x="600" y="764">Preserve ratio and transparency</text>
-  <path class="p" d="M600 780V825"/><rect class="g" x="440" y="825" width="320" height="64" rx="32"/><text class="l" x="600" y="863">Verify and deliver asset</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Logo 查找、审图与导出</title>
+  <desc id="desc">确定目标，核验七组来源并按外观要求选图。按请求先审阅或直接处理，验证后导出。存在证据或质量缺口时记录该项并继续。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#52606d"/>
+    </marker>
+    <style>
+      text {font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;text-anchor:middle}
+      .title {font-size:30px;font-weight:700;fill:#17212b}
+      .label {font-size:18px;font-weight:600;fill:#17212b}
+      .detail {font-size:14px;font-weight:400;fill:#414f5c}
+      .box {stroke-width:2}
+      .input {fill:#fff;stroke:#9eacb8}
+      .step {fill:#edf6ff;stroke:#287bbb}
+      .question {fill:#fff7e6;stroke:#c98312}
+      .stop {fill:#fff0ef;stroke:#c94b43}
+      .done {fill:#edf9f1;stroke:#2e8b54}
+      .line {fill:none;stroke:#52606d;stroke-width:2.5;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="900" fill="#f7f9fb"/>
+  <text class="title" x="600" y="48">Logo 查找、审图与导出</text>
+
+  <rect class="box input" x="410" y="76" width="380" height="66" rx="14"/>
+  <text class="label" x="600" y="104">确定目标与交付方式</text>
+  <text class="detail" x="600" y="127">品牌或产品、可选参考图、用途与规格</text>
+  <path class="line" d="M600 142V176"/>
+
+  <rect class="box step" x="410" y="176" width="380" height="66" rx="14"/>
+  <text class="label" x="600" y="204">检查七组来源与原始素材</text>
+  <text class="detail" x="600" y="227">核验身份、来源、尺寸与图像质量</text>
+  <path class="line" d="M600 242V276"/>
+
+  <rect class="box step" x="410" y="276" width="380" height="66" rx="14"/>
+  <text class="label" x="600" y="304">按外观要求比较候选</text>
+  <text class="detail" x="600" y="327">优先贴合指定参考或核验现行标识</text>
+  <path class="line" d="M600 342V370"/>
+
+  <polygon class="box question" points="600,370 786,424 600,478 414,424"/>
+  <text class="label" x="600" y="430">用户要求先审阅或仅比较？</text>
+
+  <path class="line" d="M786 424H892"/>
+  <text class="detail" x="835" y="412">是</text>
+  <rect class="box step" x="892" y="390" width="260" height="68" rx="14"/>
+  <text class="label" x="1022" y="418">交付候选与核验记录</text>
+  <text class="detail" x="1022" y="441">仅比较时在此完成</text>
+  <path class="line" d="M1022 458V544H790"/>
+  <text class="detail" x="1080" y="506">确认导出后</text>
+
+  <path class="line" d="M600 478V510"/>
+  <text class="detail" x="619" y="499">否</text>
+  <rect class="box step" x="410" y="510" width="380" height="68" rx="14"/>
+  <text class="label" x="600" y="538">按需缩放、恢复清晰度或修图</text>
+  <text class="detail" x="600" y="561">最小幅度处理，记录来源和改动</text>
+  <path class="line" d="M600 578V612"/>
+
+  <rect class="box step" x="410" y="612" width="380" height="66" rx="14"/>
+  <text class="label" x="600" y="640">对照审图并验证 WebP</text>
+  <text class="detail" x="600" y="663">复查留白、四角、字形与文件规格</text>
+  <path class="line" d="M600 678V706"/>
+
+  <polygon class="box question" points="600,706 746,748 600,790 454,748"/>
+  <text class="label" x="600" y="754">该项可验证交付？</text>
+  <path class="line" d="M454 748H341"/>
+  <text class="detail" x="396" y="736">否</text>
+  <rect class="box stop" x="48" y="713" width="293" height="70" rx="14"/>
+  <text class="label" x="194" y="742">记录待处理项</text>
+  <text class="detail" x="194" y="765">说明原因，继续处理其余条目</text>
+
+  <path class="line" d="M600 790V819"/>
+  <text class="detail" x="620" y="811">是</text>
+  <rect class="box done" x="410" y="819" width="380" height="58" rx="14"/>
+  <text class="label" x="600" y="854">交付最终文件与来源记录</text>
 </svg>
