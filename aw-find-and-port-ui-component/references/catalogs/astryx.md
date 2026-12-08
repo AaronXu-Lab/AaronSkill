@@ -3,9 +3,9 @@
 Meta 公开的 React／StyleX 设计系统；目录索引为组件线索，移植时须核验内部模块与样式转换。
 
 - Status: `fresh`
-- Last checked: `2026-12-04T07:32:27+00:00`
-- Last successful refresh: `2026-12-04T07:32:27+00:00`
-- Discovery leads: `195`
+- Last checked: `2026-12-08T02:43:23+00:00`
+- Last successful refresh: `2026-12-08T02:43:23+00:00`
+- Discovery leads: `199`
 - Source type hint: `{'foundation': 'custom', 'styling': 'stylex'}`
 - Evidence: index metadata only; verify exact source, behavior, dependencies and license.
 
@@ -65,6 +65,7 @@ Meta 公开的 React／StyleX 设计系统；目录索引为组件线索，移�
 | CommandPaletteInput | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/CommandPaletteInput) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/CommandPalette/CommandPaletteInput.tsx) |
 | CommandPaletteItem | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/CommandPaletteItem) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/CommandPalette/CommandPaletteItem.tsx) |
 | CommandPaletteList | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/CommandPaletteList) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/CommandPalette/CommandPaletteList.tsx) |
+| CommentPin | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/CommentPin) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/CommentPin/CommentPin.tsx) |
 | ComplexSelector | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/ComplexSelector) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/ComplexSelector/ComplexSelector.tsx) |
 | ContextMenu | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/ContextMenu) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/ContextMenu/ContextMenu.tsx) |
 | ContextMenuItem | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/ContextMenuItem) | — |
@@ -151,6 +152,7 @@ Meta 公开的 React／StyleX 设计系统；目录索引为组件线索，移�
 | SegmentedControl | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/SegmentedControl) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/SegmentedControl/SegmentedControl.tsx) |
 | SegmentedControlItem | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/SegmentedControlItem) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/SegmentedControl/SegmentedControlItem.tsx) |
 | SelectableCard | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/SelectableCard) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/SelectableCard/SelectableCard.tsx) |
+| SelectableCardGroup | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/SelectableCardGroup) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/SelectableCardGroup/SelectableCardGroup.tsx) |
 | Selector | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/Selector) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Selector/Selector.tsx) |
 | SelectorOption | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/SelectorOption) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Selector/SelectorOption.tsx) |
 | SideNav | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/SideNav) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/SideNav/SideNav.tsx) |
@@ -201,6 +203,8 @@ Meta 公开的 React／StyleX 设计系统；目录索引为组件线索，移�
 | TopNavMegaMenuFeaturedCard | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/TopNavMegaMenuFeaturedCard) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/TopNav/TopNavMegaMenuFeaturedCard.tsx) |
 | TopNavMegaMenuItem | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/TopNavMegaMenuItem) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/TopNav/TopNavMegaMenuItem.tsx) |
 | TopNavMenu | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/TopNavMenu) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/TopNav/TopNavMenu.tsx) |
+| TransferList | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/TransferList) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/TransferList/TransferList.tsx) |
+| TransferListSelector | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/TransferListSelector) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/TransferList/TransferListSelector.tsx) |
 | TreeList | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/TreeList) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/TreeList/TreeList.tsx) |
 | Typeahead | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/Typeahead) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Typeahead/Typeahead.tsx) |
 | TypeaheadItem | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/TypeaheadItem) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Typeahead/TypeaheadItem.tsx) |

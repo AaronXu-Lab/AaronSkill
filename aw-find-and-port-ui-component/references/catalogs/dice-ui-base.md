@@ -3,9 +3,9 @@
 Dice UI 的 Base UI 组件变体。
 
 - Status: `fresh`
-- Last checked: `2026-12-04T07:32:27+00:00`
-- Last successful refresh: `2026-12-04T07:32:27+00:00`
-- Discovery leads: `48`
+- Last checked: `2026-12-08T02:43:23+00:00`
+- Last successful refresh: `2026-12-08T02:43:23+00:00`
+- Discovery leads: `49`
 - Source type hint: `{'foundation': 'base-ui', 'styling': 'tailwind-css'}`
 - Evidence: index metadata only; verify exact source, behavior, dependencies and license.
 
@@ -25,6 +25,7 @@ Dice UI 的 Base UI 组件变体。
 | Compare Slider | base-ui | tailwind-css |  | [Preview](https://diceui.com/docs/components/base/compare-slider) | [Source](https://diceui.com/r/base-vega/compare-slider.json) |
 | Cropper | base-ui | tailwind-css |  | [Preview](https://diceui.com/docs/components/base/cropper) | [Source](https://diceui.com/r/base-vega/cropper.json) |
 | Editable | base-ui | tailwind-css |  | [Preview](https://diceui.com/docs/components/base/editable) | [Source](https://diceui.com/r/base-vega/editable.json) |
+| Editor | base-ui | tailwind-css |  | [Preview](https://diceui.com/docs/components/base/editor) | [Source](https://diceui.com/r/base-vega/editor.json) |
 | Faceted | base-ui | tailwind-css |  | [Preview](https://diceui.com/docs/components/base/faceted) | [Source](https://diceui.com/r/base-vega/faceted.json) |
 | File Upload | base-ui | tailwind-css |  | [Preview](https://diceui.com/docs/components/base/file-upload) | [Source](https://diceui.com/r/base-vega/file-upload.json) |
 | Fps | base-ui | tailwind-css |  | [Preview](https://diceui.com/docs/components/base/fps) | [Source](https://diceui.com/r/base-vega/fps.json) |

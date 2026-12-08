@@ -3,7 +3,7 @@
 shadcn/ui 官方 Base UI 组件变体。
 
 - Status: `fresh`
-- Last checked: `2026-12-04T07:32:27+00:00`
+- Last checked: `2026-12-08T02:43:23+00:00`
 - Last successful refresh: `2026-09-28T08:33:48+00:00`
 - Discovery leads: `61`
 - Source type hint: `{'foundation': 'base-ui', 'styling': 'tailwind-css'}`
