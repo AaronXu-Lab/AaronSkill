@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-08T02:43:23+00:00",
+  "generated_at": "2026-12-09T03:29:09+00:00",
   "sources": {
     "shadcn-base": {
       "id": "shadcn-base",
@@ -11,7 +11,7 @@
         "styling": "tailwind-css"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-08T02:43:23+00:00",
+      "last_checked_at": "2026-12-09T03:29:09+00:00",
       "last_success_at": "2026-09-28T08:33:48+00:00",
       "error": null,
       "fetch": {
@@ -1374,13 +1374,13 @@
         "styling": "unverified"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-08T02:43:23+00:00",
-      "last_success_at": "2026-12-08T02:43:23+00:00",
+      "last_checked_at": "2026-12-09T03:29:09+00:00",
+      "last_success_at": "2026-12-09T03:29:09+00:00",
       "error": null,
       "fetch": {
         "https://coss.com/ui/llms.txt": {
           "etag": "\"fe45cebe6ceebed9a88d9beafc22adfe\"",
-          "last_modified": "Mon, 07 Dec 2026 19:49:04 GMT"
+          "last_modified": "Sat, 05 Dec 2026 08:03:52 GMT"
         }
       },
       "config_sha256": "dd76b6683468c97e7b62d53aa6d95370693ebd136c11071268f34ba2ae7459e5",
@@ -2606,17 +2606,17 @@
         "styling": "tailwind-css"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-08T02:43:23+00:00",
-      "last_success_at": "2026-12-08T02:43:23+00:00",
+      "last_checked_at": "2026-12-09T03:29:09+00:00",
+      "last_success_at": "2026-12-09T03:29:09+00:00",
       "error": null,
       "fetch": {
         "https://diceui.com/r/base-vega/registry.json": {
           "etag": "\"ee394c909c488d36228db658a159f917\"",
-          "last_modified": "Tue, 08 Dec 2026 02:43:56 GMT"
+          "last_modified": "Wed, 09 Dec 2026 03:29:39 GMT"
         },
         "https://diceui.com/sitemap.xml": {
-          "etag": "\"fd034a3aa05a8a4060cc6e37e3a85ca1\"",
-          "last_modified": "Mon, 07 Dec 2026 18:22:53 GMT"
+          "etag": "\"70913752ad58ea3fa2ee554c1b2026d9\"",
+          "last_modified": "Wed, 09 Dec 2026 03:29:37 GMT"
         }
       },
       "config_sha256": "90af17f4cecdcd519c1bdb29cbb7b8aaa080bef27af1b514395ecc05e8e321fc",
@@ -3960,7 +3960,7 @@
         "styling": "unverified"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-08T02:43:23+00:00",
+      "last_checked_at": "2026-12-09T03:29:09+00:00",
       "last_success_at": "2026-12-08T02:43:23+00:00",
       "error": null,
       "fetch": {
@@ -5918,13 +5918,13 @@
         "styling": "tailwind-css"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-08T02:43:23+00:00",
-      "last_success_at": "2026-12-04T07:32:27+00:00",
+      "last_checked_at": "2026-12-09T03:29:09+00:00",
+      "last_success_at": "2026-12-09T03:29:09+00:00",
       "error": null,
       "fetch": {
         "https://www.fluidfunctionalism.com/r/registry.json": {
-          "etag": "\"25ca5f15d0874a86e411430cca3c5f2e\"",
-          "last_modified": "Fri, 04 Dec 2026 02:00:31 GMT"
+          "etag": "\"44eede436c92d6254f4eb7501da55791\"",
+          "last_modified": "Wed, 09 Dec 2026 00:53:47 GMT"
         }
       },
       "config_sha256": "b6a894d6f983b559d11bae33a6d6a5323c815909d08d6243d441db3b3fefa030",
@@ -6099,6 +6099,43 @@
           "verification_status": "unverified",
           "requires_verification": true,
           "registry_slug": "breadcrumb"
+        },
+        {
+          "source_id": "fluid-functionalism",
+          "library": "Fluid Functionalism",
+          "name": "Button",
+          "slug": "button",
+          "description": "Animated button with variants (primary, secondary, tertiary, ghost), icon support, loading spinner, and fluid font-weight transitions on hover.",
+          "category": "Components",
+          "preview_url": "https://www.fluidfunctionalism.com/docs/button",
+          "source_url": "https://www.fluidfunctionalism.com/r/button.json",
+          "foundation_hint": "radix-ui",
+          "styling_hint": "tailwind-css",
+          "foundation": "unverified",
+          "styling": "unverified",
+          "variant": "unverified",
+          "dependencies": [
+            "motion",
+            "@radix-ui/react-slot",
+            "class-variance-authority",
+            "lucide-react",
+            "utils",
+            "https://www.fluidfunctionalism.com/r/omit.json",
+            "https://www.fluidfunctionalism.com/r/font-weight.json",
+            "https://www.fluidfunctionalism.com/r/shape-context.json",
+            "https://www.fluidfunctionalism.com/r/icon-context.json",
+            "https://www.fluidfunctionalism.com/r/size-context.json",
+            "https://www.fluidfunctionalism.com/r/tokens.json",
+            "https://www.fluidfunctionalism.com/r/type-scale.json",
+            "https://www.fluidfunctionalism.com/r/key-cap.json"
+          ],
+          "license": "unverified",
+          "source_license_hint": "unverified",
+          "foundation_evidence": "Official documentation states that components ship in Radix and Base UI flavors. The catalog prefers paired Base UI registry items and otherwise keeps only compatible native implementations; verify the exact registry item and dependency graph before recommending or porting.",
+          "port_eligible": false,
+          "verification_status": "unverified",
+          "requires_verification": true,
+          "registry_slug": "button"
         },
         {
           "source_id": "fluid-functionalism",
@@ -7230,7 +7267,7 @@
         "styling": "tailwind-css"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-08T02:43:23+00:00",
+      "last_checked_at": "2026-12-09T03:29:09+00:00",
       "last_success_at": "2026-09-27T12:20:47+00:00",
       "error": null,
       "fetch": {
@@ -8661,7 +8698,7 @@
         "styling": "unstyled"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-08T02:43:23+00:00",
+      "last_checked_at": "2026-12-09T03:29:09+00:00",
       "last_success_at": "2026-10-26T03:04:23+00:00",
       "error": null,
       "fetch": {
@@ -9497,17 +9534,17 @@
         "styling": "stylex"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-08T02:43:23+00:00",
-      "last_success_at": "2026-12-08T02:43:23+00:00",
+      "last_checked_at": "2026-12-09T03:29:09+00:00",
+      "last_success_at": "2026-12-09T03:29:09+00:00",
       "error": null,
       "fetch": {
         "https://api.github.com/repos/facebook/astryx/git/trees/main?recursive=1": {
-          "etag": "W/\"ae83a0019f94e71e96a7fe0081c6fd925a8899485bed4e306c9729135b217b54\"",
-          "last_modified": "Tue, 08 Dec 2026 02:30:07 GMT"
+          "etag": "W/\"fb7b807ef89031cd29e65c5510b5ecd40f8b088c7090f64f6ddd38467252fe96\"",
+          "last_modified": "Wed, 09 Dec 2026 03:23:13 GMT"
         },
         "https://astryx.atmeta.com/sitemap.xml": {
           "etag": "\"a40ba8e5723ce22f3a9f001a36c90eeb\"",
-          "last_modified": "Mon, 07 Dec 2026 21:46:00 GMT"
+          "last_modified": "Wed, 09 Dec 2026 02:15:49 GMT"
         }
       },
       "config_sha256": "b057683b91cd4609a8c2d2317202490f877861b8f4a0978d0fc392121638921c",
@@ -13901,17 +13938,17 @@
         "styling": "antd-style"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-08T02:43:23+00:00",
-      "last_success_at": "2026-12-08T02:43:23+00:00",
+      "last_checked_at": "2026-12-09T03:29:09+00:00",
+      "last_success_at": "2026-12-09T03:29:09+00:00",
       "error": null,
       "fetch": {
         "https://ui.lobehub.com/llms.txt": {
           "etag": "W/\"a83356a9d6612df2caadfb4445aec3df\"",
-          "last_modified": "Sun, 06 Dec 2026 03:57:41 GMT"
+          "last_modified": "Mon, 07 Dec 2026 23:13:28 GMT"
         },
         "https://api.github.com/repos/lobehub/lobe-ui/git/trees/master?recursive=1": {
-          "etag": "W/\"782a49f7dec2206b33cd1ba45094854ec68c96cbb96ffe102b6dcdc45bc04ee8\"",
-          "last_modified": "Sun, 06 Dec 2026 17:49:37 GMT"
+          "etag": "W/\"9d7fcedf556b4f5043a005e4e3934a6bf8eaedda1c1c69664d6e943fa302a95e\"",
+          "last_modified": "Wed, 09 Dec 2026 02:38:32 GMT"
         }
       },
       "config_sha256": "bc6f51482649ada956447dda3759655073c01d2037d8e1415d3c8532621acc4e",
