@@ -3,8 +3,8 @@
 基于 Base UI 的组件与交互粒子。
 
 - Status: `fresh`
-- Last checked: `2026-12-09T03:29:09+00:00`
-- Last successful refresh: `2026-12-09T03:29:09+00:00`
+- Last checked: `2026-12-11T09:28:17+00:00`
+- Last successful refresh: `2026-12-11T09:28:17+00:00`
 - Discovery leads: `55`
 - Source type hint: `{'foundation': 'base-ui', 'styling': 'unverified'}`
 - Evidence: index metadata only; verify exact source, behavior, dependencies and license.

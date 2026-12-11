@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-09T03:29:09+00:00",
+  "generated_at": "2026-12-11T09:28:17+00:00",
   "sources": {
     "shadcn-base": {
       "id": "shadcn-base",
@@ -11,7 +11,7 @@
         "styling": "tailwind-css"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-09T03:29:09+00:00",
+      "last_checked_at": "2026-12-11T09:28:17+00:00",
       "last_success_at": "2026-09-28T08:33:48+00:00",
       "error": null,
       "fetch": {
@@ -1374,8 +1374,8 @@
         "styling": "unverified"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-09T03:29:09+00:00",
-      "last_success_at": "2026-12-09T03:29:09+00:00",
+      "last_checked_at": "2026-12-11T09:28:17+00:00",
+      "last_success_at": "2026-12-11T09:28:17+00:00",
       "error": null,
       "fetch": {
         "https://coss.com/ui/llms.txt": {
@@ -2606,17 +2606,17 @@
         "styling": "tailwind-css"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-09T03:29:09+00:00",
-      "last_success_at": "2026-12-09T03:29:09+00:00",
+      "last_checked_at": "2026-12-11T09:28:17+00:00",
+      "last_success_at": "2026-12-11T09:00:46+00:00",
       "error": null,
       "fetch": {
         "https://diceui.com/r/base-vega/registry.json": {
           "etag": "\"ee394c909c488d36228db658a159f917\"",
-          "last_modified": "Wed, 09 Dec 2026 03:29:39 GMT"
+          "last_modified": "Fri, 11 Dec 2026 09:01:08 GMT"
         },
         "https://diceui.com/sitemap.xml": {
-          "etag": "\"70913752ad58ea3fa2ee554c1b2026d9\"",
-          "last_modified": "Wed, 09 Dec 2026 03:29:37 GMT"
+          "etag": "\"777de58db96299a624fee4c0ff46dd3d\"",
+          "last_modified": "Fri, 11 Dec 2026 03:03:03 GMT"
         }
       },
       "config_sha256": "90af17f4cecdcd519c1bdb29cbb7b8aaa080bef27af1b514395ecc05e8e321fc",
@@ -3960,7 +3960,7 @@
         "styling": "unverified"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-09T03:29:09+00:00",
+      "last_checked_at": "2026-12-11T09:28:17+00:00",
       "last_success_at": "2026-12-08T02:43:23+00:00",
       "error": null,
       "fetch": {
@@ -5918,7 +5918,7 @@
         "styling": "tailwind-css"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-09T03:29:09+00:00",
+      "last_checked_at": "2026-12-11T09:28:17+00:00",
       "last_success_at": "2026-12-09T03:29:09+00:00",
       "error": null,
       "fetch": {
@@ -7267,7 +7267,7 @@
         "styling": "tailwind-css"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-09T03:29:09+00:00",
+      "last_checked_at": "2026-12-11T09:28:17+00:00",
       "last_success_at": "2026-09-27T12:20:47+00:00",
       "error": null,
       "fetch": {
@@ -8698,7 +8698,7 @@
         "styling": "unstyled"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-09T03:29:09+00:00",
+      "last_checked_at": "2026-12-11T09:28:17+00:00",
       "last_success_at": "2026-10-26T03:04:23+00:00",
       "error": null,
       "fetch": {
@@ -9534,17 +9534,17 @@
         "styling": "stylex"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-09T03:29:09+00:00",
-      "last_success_at": "2026-12-09T03:29:09+00:00",
+      "last_checked_at": "2026-12-11T09:28:17+00:00",
+      "last_success_at": "2026-12-11T09:28:17+00:00",
       "error": null,
       "fetch": {
         "https://api.github.com/repos/facebook/astryx/git/trees/main?recursive=1": {
-          "etag": "W/\"fb7b807ef89031cd29e65c5510b5ecd40f8b088c7090f64f6ddd38467252fe96\"",
-          "last_modified": "Wed, 09 Dec 2026 03:23:13 GMT"
+          "etag": "W/\"c925378b9155aaaac979b974d80ab4cf3e354d57cc824b6a6e63295204f990f0\"",
+          "last_modified": "Fri, 11 Dec 2026 09:26:03 GMT"
         },
         "https://astryx.atmeta.com/sitemap.xml": {
-          "etag": "\"a40ba8e5723ce22f3a9f001a36c90eeb\"",
-          "last_modified": "Wed, 09 Dec 2026 02:15:49 GMT"
+          "etag": "\"bf8c67181a5aac84d70f741850d7451b\"",
+          "last_modified": "Fri, 11 Dec 2026 09:28:46 GMT"
         }
       },
       "config_sha256": "b057683b91cd4609a8c2d2317202490f877861b8f4a0978d0fc392121638921c",
@@ -13938,17 +13938,17 @@
         "styling": "antd-style"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-09T03:29:09+00:00",
-      "last_success_at": "2026-12-09T03:29:09+00:00",
+      "last_checked_at": "2026-12-11T09:28:17+00:00",
+      "last_success_at": "2026-12-11T09:00:46+00:00",
       "error": null,
       "fetch": {
         "https://ui.lobehub.com/llms.txt": {
           "etag": "W/\"a83356a9d6612df2caadfb4445aec3df\"",
-          "last_modified": "Mon, 07 Dec 2026 23:13:28 GMT"
+          "last_modified": "Sun, 06 Dec 2026 18:22:46 GMT"
         },
         "https://api.github.com/repos/lobehub/lobe-ui/git/trees/master?recursive=1": {
-          "etag": "W/\"9d7fcedf556b4f5043a005e4e3934a6bf8eaedda1c1c69664d6e943fa302a95e\"",
-          "last_modified": "Wed, 09 Dec 2026 02:38:32 GMT"
+          "etag": "W/\"c7f30d855b09b8fc0a0bb085a27fa02ac331e62f25c0cb801c697ffa8d7f90a3\"",
+          "last_modified": "Thu, 10 Dec 2026 12:44:00 GMT"
         }
       },
       "config_sha256": "bc6f51482649ada956447dda3759655073c01d2037d8e1415d3c8532621acc4e",

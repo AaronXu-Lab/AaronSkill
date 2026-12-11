@@ -3,8 +3,8 @@
 Meta 公开的 React／StyleX 设计系统；目录索引为组件线索，移植时须核验内部模块与样式转换。
 
 - Status: `fresh`
-- Last checked: `2026-12-09T03:29:09+00:00`
-- Last successful refresh: `2026-12-09T03:29:09+00:00`
+- Last checked: `2026-12-11T09:28:17+00:00`
+- Last successful refresh: `2026-12-11T09:28:17+00:00`
 - Discovery leads: `199`
 - Source type hint: `{'foundation': 'custom', 'styling': 'stylex'}`
 - Evidence: index metadata only; verify exact source, behavior, dependencies and license.

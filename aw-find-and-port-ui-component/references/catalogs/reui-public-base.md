@@ -3,7 +3,7 @@
 ReUI 公开仓库中的 Base UI 组件，排除付费版本。
 
 - Status: `fresh`
-- Last checked: `2026-12-09T03:29:09+00:00`
+- Last checked: `2026-12-11T09:28:17+00:00`
 - Last successful refresh: `2026-12-08T02:43:23+00:00`
 - Discovery leads: `88`
 - Source type hint: `{'foundation': 'base-ui', 'styling': 'unverified'}`
