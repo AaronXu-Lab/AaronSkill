@@ -30,14 +30,14 @@ Install one Skill:
 
 ```bash
 npx skills@latest add AaronXu-Lab/AaronSkill \
-  --skill aw-find-and-port-ui-component
+  --skill aw-design-md-author
 ```
 
 Install globally for Codex:
 
 ```bash
 npx skills@latest add AaronXu-Lab/AaronSkill \
-  --skill aw-find-and-port-ui-component \
+  --skill aw-design-md-author \
   --agent codex \
   --global
 ```
@@ -69,7 +69,7 @@ python3 link-skills.py --prune
 python3 link-skills.py --target ~/.codex/skills
 ```
 
-The repository currently contains **18 Skills**, grouped by primary purpose into meta Skills, tools, resource discovery, and design support. It also has a Working On group and a separate list of no-longer-maintained Skills.
+The repository currently contains **15 Skills**, grouped by primary purpose into meta Skills, tools, resource discovery, and design support. It also has a Working On group and a separate list of no-longer-maintained Skills.
 
 ### Meta Skill
 
@@ -108,10 +108,7 @@ Infrastructure, standards, and engineering support for design systems, component
 | Skill | Version | What it does | Key boundaries |
 | --- | --- | --- | --- |
 | [`aw-design-md-author`](./aw-design-md-author/) | `1.7.0` | Creates, reviews, and maintains complete `DESIGN.md` visual contracts following Google Labs conventions | Protects ownership and comment-only boundaries; reports when official validation is unavailable; does not replace code or Figma |
-| [`aw-design-system-gallery`](./aw-design-system-gallery/) | `4.38.0` | Creates, reviews, or improves Gallery default examples, real design axes including perceptible animation behavior, and state comparisons | Reviews source first and uses browser checks only when needed; routes other pages and Components separately, with nine component checks and a numbered findings matrix; component Usage covers UI/UX choices, with API integration instructions kept in developer contracts; default instances, stable Anatomy parts, and caller-owned effects are checked semantically; design defaults are compared with runtime defaults; design property names stay in lowercase English and specimens stay in English across locales; generic examples use Text, Placeholder icons, default Avatar placeholders, and 😀 for Emoji, with Description allowed for descriptive roles; Interactive Demo is omitted by default and requires a core behavior that needs its own demonstration; visual comparisons belong in Properties and routine interactions in Playground; arbitrary custom slots use Content with a dashed border, while real compositions belong in scenario Examples; checks target-only Bounds, width versus arrangement, core demos, and Restore timing; Anatomy names identify parts and descriptions explain their responsibilities; composite properties follow the actual responsibility owner; Container Anatomy requires explanatory visual parts owned by the component; Composition describes reusable roles and constraints before examples; only actual component dependencies are requirements; complete cases stay in independent Examples with a Relates entry for known related cases; existing article relationships reuse Relates and Announcement; reuses the local standard structure and documentation layout for component panels; Internal pages may contain only one Playground when the project specifies it; Playground and Properties share axis order, values, and dependency-based disabling; the default Playground state must render correctly on the default background, while alternate states may be reviewed using existing background controls; Reset includes theme overrides; section links use path routing and in-page anchors; robustness-only checks do not enter the production Gallery by default; composite examples do not replace child matrices; captions show only real public axes; shared default disabled treatment stays in centralized guidance rather than repeated component axes, while runtime APIs remain; boundary hints use the existing toggle and both states are verified; project configuration stays in the target repository; components are grouped as Container, Composite, or Foundation by an ordered check (pure container first, then distinct independently combined parts or specialized product semantics), rechecked when components or their parts change Docs prose uses technical-writing. |
-| [`aw-design-fake`](./aw-design-fake/) | `1.9.0` | Unifies prototype fake data, source displays, placeholder interactions, and temporary browser persistence for demo data awaiting backend integration; initializes or syncs bundles | Real contracts take priority; demo persistence has scoped registration, gated reads/writes, explicit reset, and a backend replacement path; excludes real API caching and unit-test mocks |
 | [`aw-design-token-consistency-auditor`](./aw-design-token-consistency-auditor/) | `0.9.0` | Compares Figma Variables, `DESIGN.md`, and CSS/Less tokens | Produces audit evidence only and does not rewrite tokens automatically |
-| [`aw-find-and-port-ui-component`](./aw-find-and-port-ui-component/) | `2.3.2` | Finds and compares specific components from Base UI and other React sources, including Lobe UI, then adapts them for Base UI and CSS Modules | Handles component-level requests only; Find verifies the exact source and license, then waits for a selection; Port confirms details lost or dependencies added in advance |
 | [`mg-import-fix`](./mg-import-fix/) | `1.9.0` | Prepares MasterGo/Figma comparison pages and repairs MG and ZIP import fidelity | Uses the MasterGo2Figma project and its test workflow; final visual acceptance remains with the user |
 
 ### Working On
@@ -163,7 +160,7 @@ The `skills` CLI recursively discovers `SKILL.md` files, so every first-level di
 
 ## Check dependencies before use
 
-The eight design agents are maintained in [Design-Agent](https://github.com/AaronXu-Lab/Design-Agent) and installed separately. Its workflow entry is `aw-design-orchestrator`; `aw-component-advisor` provides guidance/audit using the manually started [AaronUI-Web knowledge MCP](https://github.com/AaronXu-Lab/AaronUI-Web/tree/main/mcp). Only `component/dialog` is covered in this iteration; Gallery displays more components. The old `aw-component-checker` is a deprecated redirect with no component-rule fallback. Design support and `aw-meta-skill` remain in this repository.
+The main design workflow and standalone design tools are maintained in [Design-Agent](https://github.com/AaronXu-Lab/Design-Agent) and installed separately. Its workflow entry is `aw-design-orchestrator`; `aw-component-advisor` provides guidance/audit using the manually started [AaronUI-Web knowledge MCP](https://github.com/AaronXu-Lab/AaronUI-Web/tree/main/mcp). Only `component/dialog` is covered in this iteration; Gallery displays more components. The old `aw-component-checker` is a deprecated redirect with no component-rule fallback. Other design support Skills and `aw-meta-skill` remain in this repository.
 
 Dependencies vary by Skill. Read the relevant `SKILL.md` before invoking one:
 
@@ -188,7 +185,7 @@ After installing with the `skills` CLI, update all Skills or a specific Skill:
 
 ```bash
 npx skills@latest update
-npx skills@latest update aw-find-and-port-ui-component
+npx skills@latest update aw-design-md-author
 ```
 
 See the [`skills` CLI](https://github.com/vercel-labs/skills) for more installation options.
