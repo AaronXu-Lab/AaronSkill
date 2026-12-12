@@ -85,7 +85,6 @@ Reusable workflows for well-defined inputs and outputs, including asset processi
 
 | Skill | Version | What it does | Key boundaries |
 | --- | --- | --- | --- |
-| [`aw-clash-network-doctor`](./aw-clash-network-doctor/) | `1.12.0` | Separates Claude cleanup, iterative macOS score optimization, and existing Android diagnostics | Selects the target Clash config; adds missing authorized app rules to the persistent overlay and updater, then verifies rule priority, loaded rules, and new app connections; tracks IPKK, Net.Coffee, and CLIS scores separately |
 | [`aw-logo-asset-cook`](./aw-logo-asset-cook/) | `1.4.0` | Organizes SVG resource groups and assessed image redraws into base assets and validated platform icons, with one composition per usage scenario | Explicit inputs only; spacing and theme generation require separate authorization; stage and validate before replacing managed files |
 | [`aw-mail-read-later`](./aw-mail-read-later/) | `1.1.1` | Recommends, reads, summarizes, or translates one item from Outlook's `Read Later` folder | Handles one item per manual run; requires confirmation before archiving or removing an email |
 | [`aw-tiered-task-dispatch`](./aw-tiered-task-dispatch/) | `1.9.0` | Handles read-only research in the main session and dispatches implementation work in Codex or Claude based on remaining uncertainty, impact, and coordination complexity | Uses the lower tier for settled, local work and the middle tier for substantive design or coordination; clarifies key plans first and treats history only as a weighting signal; resolves the latest available model by series, with user choice taking priority; execution sessions validate independently and do not communicate with each other; each tier uses an independent branch/worktree and preview port, then rebases and integrates the complete request once locally under a repository lock; the main session ends after dispatch, while execution sessions validate, integrate and report |
@@ -128,6 +127,7 @@ These Skills remain in the repository for existing users, but are no longer acti
 
 | Skill | Version | Status |
 | --- | --- | --- |
+| [`aw-clash-network-doctor`](./aw-clash-network-doctor/) | `1.12.0` | No longer maintained |
 | [`aw-figma-component-governance`](./aw-figma-component-governance/) | `0.10.0` | No longer maintained |
 
 ## How these Skills work

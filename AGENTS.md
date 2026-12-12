@@ -46,4 +46,4 @@
 - 设计 · 支撑：`aw-design-md-author`、`aw-design-token-consistency-auditor`
 - 设计 · Agent：已移出本仓库，在独立仓库中继续开发。
 - Working On：`temp-local-service-doctor`、`temp-prd-verifier`、`temp-small-improves`
-- 不再维护：`aw-figma-component-governance`
+- 不再维护：`aw-clash-network-doctor`、`aw-figma-component-governance`
