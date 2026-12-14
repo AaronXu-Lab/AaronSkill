@@ -95,7 +95,7 @@ DoH检查事务ID、rcode和答案；核心连接验证真实内部解析器路�
 
 连接异常时使用正常TUN、显式HTTP CONNECT、绑定物理接口且TUN关闭的隔离核心作对照，保存每次时间与路径。超时预算使用连接12秒、单请求20秒；curl35按TLS握手失败留证，同轮其他目标和后续对照作为独立结果。
 
-用户曾要求的Type64/65只读检查：对实际业务域名查询A/AAAA/SVCB/HTTPS，与公共DoH答案对照，再关联Safari trace和核心规则/代理链。该实例当前Fake-IP路径的64/65为空答案，采样业务连接走美国09；结果见 [执行结果](results.md#只读诊断记录)。按请求复用此已执行的查询与关联流程。
+用户要求Type64/65只读检查时：对实际业务域名查询A/AAAA/SVCB/HTTPS，与公共DoH答案对照，再关联Safari trace和核心规则/代理链。案例结果见 [执行结果](results.md#只读诊断记录)。
 
 ## 2. 应用分流与中转
 
@@ -127,7 +127,7 @@ Claude Desktop实例规则为：
 
 ## 3. 时区
 
-已执行流程是读取系统IANA时区、自动时区开关和业务出口城市，列入具体调整项获准后设置，再读取系统与目标浏览器结果。Houston实例使用`America/Chicago`；手机从`Asia/Shanghai`改为Chicago并关闭自动时区，Mac核对原生Date & Time中的Chicago及关闭状态。
+读取系统IANA时区、自动时区开关和业务出口城市，列入具体调整项获准后设置，再读取系统与目标浏览器结果。案例：Houston出口使用`America/Chicago`；手机从`Asia/Shanghai`改为Chicago并关闭自动时区，Mac核对原生Date & Time中的Chicago及关闭状态。
 
 读取 [时区核验](timezone.md) 获取实际核验方法。仅修改时区也记录完整IPKK前后结果，相关业务检查按本次范围选用。前后记录使用IANA名称及当日偏移。
 

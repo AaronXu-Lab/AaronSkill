@@ -9,7 +9,7 @@
   <path class="p" d="M600 410V450"/><rect class="x" x="420" y="450" width="360" height="64" rx="14"/><text class="l" x="600" y="478">Keep originals or enhance</text><text class="d" x="600" y="500">Track failures and Gemini estimate</text>
   <path class="p" d="M600 514V555"/><rect class="x" x="420" y="555" width="360" height="64" rx="14"/><text class="l" x="600" y="583">Synthesize introduction</text><text class="d" x="600" y="605">Read seven source entry pages</text>
   <path class="p" d="M600 619V660"/><rect class="x" x="420" y="660" width="360" height="64" rx="14"/><text class="l" x="600" y="688">Run optional humanizer</text><text class="d" x="600" y="710">Skip cleanly when unavailable</text>
-  <path class="p" d="M600 724V765"/><rect class="x" x="420" y="765" width="360" height="64" rx="14"/><text class="l" x="600" y="793">Generate social cards</text><text class="d" x="600" y="815">Direct ImageGen plus optional variants</text>
+  <path class="p" d="M600 724V765"/><rect class="x" x="420" y="765" width="360" height="64" rx="14"/><text class="l" x="600" y="793">Generate social cards</text><text class="d" x="600" y="815">Direct generated card plus optional variants</text>
   <path class="p" d="M600 829V870"/><rect class="x" x="420" y="870" width="360" height="64" rx="14"/><text class="l" x="600" y="898">Assemble Markdown dossier</text><text class="d" x="600" y="920">Intro · cards · covers · seven citations</text>
   <path class="p" d="M600 934V965"/><rect class="g" x="430" y="965" width="340" height="60" rx="30"/><text class="l" x="600" y="1001">Clean folder and report</text>
 </svg>

@@ -69,7 +69,7 @@ python3 link-skills.py --prune
 python3 link-skills.py --target ~/.codex/skills
 ```
 
-目前共收录 **15 个 Skill**，按主要用途分为元 Skill、工具类、资源获取和设计支撑；另设 Working On 分组，并单独标记不再维护的 Skill。
+目前共收录 **14 个 Skill**，按主要用途分为元 Skill、工具类、资源获取和设计支撑；另设 Working On 分组，并单独标记不再维护的 Skill。
 
 ### 元 Skill
 
@@ -85,7 +85,7 @@ python3 link-skills.py --target ~/.codex/skills
 
 | Skill | 版本 | 它解决什么问题 | 关键边界 |
 | --- | --- | --- | --- |
-| [`aw-clash-network-doctor`](./aw-clash-network-doctor/) | `1.12.0` | 独立清理 Claude；macOS 持续提升目标网站分数；Android 沿用四块诊断 | 多配置先明确目标；将已授权目标的缺失应用规则补入持久 overlay 与更新入口，验收优先级、核心加载及新应用连接；IPKK、Net.Coffee、CLIS 三站分数分别前后对照 |
+| [`aw-clash-network-doctor`](./aw-clash-network-doctor/) | `1.12.1` | 独立清理 Claude；macOS 持续提升目标网站分数；Android 沿用四块诊断 | 多配置先明确目标；将已授权目标的缺失应用规则补入持久 overlay 与更新入口，验收优先级、核心加载及新应用连接；IPKK、Net.Coffee、CLIS 三站分数分别前后对照 |
 | [`aw-logo-asset-cook`](./aw-logo-asset-cook/) | `1.4.0` | 整理 SVG 资源组或经评估重绘的图片，生成基础资源与经验证的平台图标，同一场景保持统一构图 | 仅使用明确输入；留白和补色分别授权；临时生成验证后才替换受管文件 |
 | [`aw-mail-read-later`](./aw-mail-read-later/) | `1.1.1` | 从 Outlook 的 `Read Later` 文件夹推荐、阅读、总结或翻译一项内容 | 手动一次处理一项；归档或移除邮件前必须得到用户确认 |
 | [`aw-tiered-task-dispatch`](./aw-tiered-task-dispatch/) | `1.9.0` | 主会话直接完成只读研究，在 Codex 或 Claude 按剩余不确定性、影响范围与协调复杂度派发实施任务 | 已定局部执行低档，实质设计或协调中档；关键方案先澄清，历史只加权；模型按系列最新可用解析，用户指定优先；执行会话独立校验且互不通信；三档使用独立分支/worktree 与端口，完整需求 rebase 后持仓库锁一次本地合入；主会话派发即结束，执行会话自行验证、整合与回报 |
@@ -98,7 +98,7 @@ python3 link-skills.py --target ~/.codex/skills
 
 | Skill | 版本 | 它解决什么问题 | 关键边界 |
 | --- | --- | --- | --- |
-| [`aw-comic-dossier-packer`](./aw-comic-dossier-packer/) | `1.1.0` | 收集漫画封面、整理来源介绍、生成小红书封面与最终档案 | 高清化需确认费用；社媒图使用原创视觉而非复刻封面 |
+| [`aw-comic-dossier-packer`](./aw-comic-dossier-packer/) | `1.2.0` | 收集漫画封面、整理来源介绍、生成小红书封面与最终档案 | 高清化需确认费用；社媒图使用原创视觉而非复刻封面 |
 | [`aw-logo-finder`](./aw-logo-finder/) | `1.2.0` | 查找并核验品牌或产品 Logo，匹配参考图并导出 WebP | 导出前审图，用户要求先审阅时暂停 |
 
 ### 设计 · 支撑
@@ -117,7 +117,6 @@ python3 link-skills.py --target ~/.codex/skills
 
 | Skill | 版本 | 它解决什么问题 | 关键边界 |
 | --- | --- | --- | --- |
-| [`temp-local-service-doctor`](./temp-local-service-doctor/) | `1.1.1` | 启动本地多服务并定位端口、接口与页面加载故障 | 优先复用现有入口；确认进程归属；以调用链和目标页面验证结果 |
 | [`temp-small-improves`](./temp-small-improves/) | `1.2.0` | 按顺序检测 66 项界面、动效、排版、颜色、无障碍、布局与文案的小型优化 | 仅用户主动点名时调用；合并重合检查，只处理有证据支持的最小改动 |
 
 Working On 也跟踪 `temp-prd-verifier`，它在本仓库暂无可安装目录。

@@ -15,7 +15,7 @@
    - 跳过：保留 `covers/`。
    - 不跳过：使用 Nano Banana API 生成 `covers-enhanced/`，记录失败卷与原因。
 4. 从 7 个可靠漫画资料页读取原始介绍，综合为版权安全的中文介绍；可用时再按 `humanizer-zh` 生成优化稿。
-5. 始终直接用 Codex ImageGen 生成一张原创 3:4 小红书封面；可用时按 `xhs-visual-director` 生成并保留额外变体，逐张视觉检查。
+5. 始终直接用可用的生图工具生成一张原创 3:4 小红书封面；可用时按 `xhs-visual-director` 生成并保留额外变体，逐张视觉检查。
 6. 生成 `{漫画名称}.md`，写入介绍、可选优化稿、全部社交卡、每卷封面及 7 个介绍来源。
 7. 清理中间产物，只保留 Markdown、`social-card/` 和 `covers/` 或 `covers-enhanced/` 其中之一，再报告失败项与人工处理边界。
 

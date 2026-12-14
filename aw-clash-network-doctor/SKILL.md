@@ -2,7 +2,7 @@
 name: aw-clash-network-doctor
 description: "独立清理 Claude 数据；持续优化 macOS 目标网站分数，选择 Clash 配置并持久化更新；Android 沿用四块诊断。"
 metadata:
-  version: "1.12.0"
+  version: "1.12.1"
   author: "aaron_xu"
   creation_context: "将 Claude 本地数据维护与代理网络、真实环境诊断分别封装为可复用流程，通过明确调整许可、前后测量和恢复验证减少误操作与效果误判。"
 ---

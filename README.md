@@ -69,7 +69,7 @@ python3 link-skills.py --prune
 python3 link-skills.py --target ~/.codex/skills
 ```
 
-The repository currently contains **15 Skills**, grouped by primary purpose into meta Skills, tools, resource discovery, and design support. It also has a Working On group and a separate list of no-longer-maintained Skills.
+The repository currently contains **14 Skills**, grouped by primary purpose into meta Skills, tools, resource discovery, and design support. It also has a Working On group and a separate list of no-longer-maintained Skills.
 
 ### Meta Skill
 
@@ -85,7 +85,7 @@ Reusable workflows for well-defined inputs and outputs, including asset processi
 
 | Skill | Version | What it does | Key boundaries |
 | --- | --- | --- | --- |
-| [`aw-clash-network-doctor`](./aw-clash-network-doctor/) | `1.12.0` | Separates Claude cleanup, iterative macOS score optimization, and existing Android diagnostics | Selects the target Clash config; adds missing authorized app rules to the persistent overlay and updater, then verifies rule priority, loaded rules, and new app connections; tracks IPKK, Net.Coffee, and CLIS scores separately |
+| [`aw-clash-network-doctor`](./aw-clash-network-doctor/) | `1.12.1` | Separates Claude cleanup, iterative macOS score optimization, and existing Android diagnostics | Selects the target Clash config; adds missing authorized app rules to the persistent overlay and updater, then verifies rule priority, loaded rules, and new app connections; tracks IPKK, Net.Coffee, and CLIS scores separately |
 | [`aw-logo-asset-cook`](./aw-logo-asset-cook/) | `1.4.0` | Organizes SVG resource groups and assessed image redraws into base assets and validated platform icons, with one composition per usage scenario | Explicit inputs only; spacing and theme generation require separate authorization; stage and validate before replacing managed files |
 | [`aw-mail-read-later`](./aw-mail-read-later/) | `1.1.1` | Recommends, reads, summarizes, or translates one item from Outlook's `Read Later` folder | Handles one item per manual run; requires confirmation before archiving or removing an email |
 | [`aw-tiered-task-dispatch`](./aw-tiered-task-dispatch/) | `1.9.0` | Handles read-only research in the main session and dispatches implementation work in Codex or Claude based on remaining uncertainty, impact, and coordination complexity | Uses the lower tier for settled, local work and the middle tier for substantive design or coordination; clarifies key plans first and treats history only as a weighting signal; resolves the latest available model by series, with user choice taking priority; execution sessions validate independently and do not communicate with each other; each tier uses an independent branch/worktree and preview port, then rebases and integrates the complete request once locally under a repository lock; the main session ends after dispatch, while execution sessions validate, integrate and report |
@@ -98,7 +98,7 @@ Finds, verifies, filters, and organizes useful resources from external sources.
 
 | Skill | Version | What it does | Key boundaries |
 | --- | --- | --- | --- |
-| [`aw-comic-dossier-packer`](./aw-comic-dossier-packer/) | `1.1.0` | Collects comic covers, source information, Xiaohongshu covers, and a final dossier | Confirm costs before upscaling; use original visuals rather than reproducing covers in social media graphics |
+| [`aw-comic-dossier-packer`](./aw-comic-dossier-packer/) | `1.2.0` | Collects comic covers, source information, Xiaohongshu covers, and a final dossier | Confirm costs before upscaling; use original visuals rather than reproducing covers in social media graphics |
 | [`aw-logo-finder`](./aw-logo-finder/) | `1.2.0` | Finds and verifies brand and product logos, matches supplied references, and exports WebP assets | Visually reviews assets before export and pauses for review when requested |
 
 ### Design support
@@ -117,7 +117,6 @@ Skills under active development, each kept in its own directory for optional ins
 
 | Skill | Version | What it does | Key boundaries |
 | --- | --- | --- | --- |
-| [`temp-local-service-doctor`](./temp-local-service-doctor/) | `1.1.1` | Starts local multi-service projects and diagnoses port, API, and page-loading failures | Prefers existing entry points; confirms process ownership; verifies through call paths and the target page |
 | [`temp-small-improves`](./temp-small-improves/) | `1.2.0` | Sequentially checks 66 small UI improvements across interface details, motion, typography, colors, accessibility, layout, and wording | Runs only when explicitly named; merges overlapping checks and makes the smallest evidence-based changes |
 
 Working On also tracks `temp-prd-verifier`, which has no installable directory in this repository.
