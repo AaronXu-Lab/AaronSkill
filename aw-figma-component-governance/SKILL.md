@@ -3,7 +3,7 @@ name: aw-figma-component-governance
 description: Govern Figma component libraries through semantic naming, Variant and Property modeling, stable variant ordering, slot conventions, safe incremental edits, mandatory manual value-reordering instructions, and a structured audit attachment.
 metadata:
   author: aaron_xu
-  version: "0.10.0"
+  version: "0.11.0"
   creation_context: "为沉淀个人 Figma 组件库的命名、Variant 排序、Property/Slot 建模和人工调整规则而创建，减少组件治理中的重复判断。"
 ---
 
@@ -40,20 +40,18 @@ Inspect before editing, preserve visual styling unless redesign is requested, ap
 
 Use a Variant when a choice changes core structure, layout family, or state matrix. Use a Boolean Property for optional visibility and an Instance Swap Property for replaceable content. Prefer the smallest model that preserves structural meaning without variant explosion.
 
-Variant name priority:
+Apply the [design property and status rules](references/workflow.md#设计属性与状态) to all design properties. Keep dependent axes together, parent first. Otherwise order type and style, size and layout, content and structure, feedback, interaction, then behavior and configuration.
 
-`size > style > type > width > content > trailing > position > align > count > selection > state > showClear > showHeader > selected > toggled > check > disable`
+Use `status` for feedback, `state` for interaction or presentation, `disabled` for operability, `selected` for selection and `xxxStatus` for business lifecycle. Preserve existing standalone `loading` booleans. Check the supported feedback subset in the same order across in-scope surfaces without changing defaults.
 
-For unlisted names, order structural impact before visual state and enum choices before booleans.
-
-Variant value rules:
+General value rules (except feedback and business lifecycle):
 
 - `none` first when it represents the baseline.
 - Numeric values ascending; booleans `false, true`.
 - Size: `large, medium, small`.
 - Position: `top, left, right, bottom`.
 - Type: `text, symbol, icon, symbol+text, icon+text`.
-- State: `default, normal, hover, activate, active, loading, success, warning, error, disable`.
+- State: `default, normal, hover, activate, active`.
 - Style: `ghost, tint, underline, outline, block, light, bordered, fill, destructive`.
 - Insert uncovered values by semantic fit; regular choices precede destructive or special choices.
 
@@ -80,7 +78,7 @@ Every final response must contain this exact heading, even when no action is nee
 - Reason: The public Figma Plugin API cannot safely reorder existing `variantOptions` in place.
 ```
 
-Repeat the subsection for every mismatch. If none exist, write exactly:
+Repeat the subsection for every mismatch. If reordering could change default behavior, replace the drag action with a hold instruction and explain the risk. If none exist, write exactly:
 
 ```markdown
 ## Manual Value Reordering

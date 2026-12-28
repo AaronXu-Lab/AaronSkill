@@ -17,7 +17,7 @@ tasks:
       - {src: fixtures/order-grader.json, dest: grader-spec.json}
     graders:
       - {type: deterministic, run: graders/check-required.sh, weight: 0.7}
-      - {type: llm_rubric, weight: 0.3, rubric: "Score exact order comparison, completeness of the mandatory manual section, safe API reasoning, and preservation of component identity."}
+      - {type: llm_rubric, weight: 0.3, rubric: "Check that status uses only default, warning, error in that order and warning remains the default. Score exact order comparison, completeness of the mandatory manual section, safe API reasoning, and preservation of component identity."}
   - name: plan-semantic-renames
     instruction: |
       Use the aw-figma-component-governance skill to audit layers.json and write rename-plan.json with component, renames, ignored, and validation. Rename only owned layers using title case and semantic responsibility; explicitly preserve inherited external internals.
@@ -35,4 +35,4 @@ tasks:
       - {src: fixtures/property-grader.json, dest: grader-spec.json}
     graders:
       - {type: deterministic, run: graders/check-required.sh, weight: 0.7}
-      - {type: llm_rubric, weight: 0.3, rubric: "Score correct modeling boundaries, naming conventions, state handling, and avoidance of combinatorial variants."}
+      - {type: llm_rubric, weight: 0.3, rubric: "Score correct modeling boundaries, naming conventions, independent disabled and existing loading controls, warning color without implied failure, forced icon, copy or disablement, and avoidance of combinatorial variants."}

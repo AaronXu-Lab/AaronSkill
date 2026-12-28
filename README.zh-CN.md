@@ -127,7 +127,7 @@ Working On 也跟踪 `temp-prd-verifier`，它在本仓库暂无可安装目录�
 | Skill | 版本 | 状态 |
 | --- | --- | --- |
 | [`aw-clash-network-doctor`](./aw-clash-network-doctor/) | `1.12.1` | 不再维护 |
-| [`aw-figma-component-governance`](./aw-figma-component-governance/) | `0.10.0` | 不再维护 |
+| [`aw-figma-component-governance`](./aw-figma-component-governance/) | `0.11.0` | 不再维护 |
 
 ## 这些 Skill 如何工作
 

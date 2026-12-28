@@ -127,7 +127,7 @@ These Skills remain in the repository for existing users, but are no longer acti
 | Skill | Version | Status |
 | --- | --- | --- |
 | [`aw-clash-network-doctor`](./aw-clash-network-doctor/) | `1.12.1` | No longer maintained |
-| [`aw-figma-component-governance`](./aw-figma-component-governance/) | `0.10.0` | No longer maintained |
+| [`aw-figma-component-governance`](./aw-figma-component-governance/) | `0.11.0` | No longer maintained |
 
 ## How these Skills work
 

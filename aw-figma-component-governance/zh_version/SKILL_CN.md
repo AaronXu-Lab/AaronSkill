@@ -3,7 +3,7 @@ name: aw-figma-component-governance
 description: 在审查、创建或调整 Figma 设计系统组件、ComponentSet、Variant、组件属性、Slot 和内部图层命名时，应用这套 Figma 组件库规则。适用于整理或排序 ComponentSet 的 Variant/Variant value、报告需要手动拖拽的 Figma values、让 Figma 组件符合组件库规则、补充 Variant、重命名属性/图层、判断 Variant 与 Property 边界，或创建 UIKit/PC 组件。
 metadata:
   author: aaron_xu
-  version: "0.2"
+  version: "0.11.0"
   creation_context: "为沉淀个人 Figma 组件库的命名、Variant 排序、Property/Slot 建模和人工调整规则而创建，减少组件治理中的重复判断。"
 ---
 
@@ -56,26 +56,17 @@ metadata:
 
 整理现有组件集时，先保留当前 Figma Page 中的组件集顺序，再按以下规则排序 Variant 名和值。
 
-### Variant Name 顺序
+### 设计属性顺序
 
-Variant Name 的排序遵循：
+按[设计属性与状态](../references/workflow.md#设计属性与状态)排列 Variant 与其他属性。父轴在子轴前，依赖链尽量连续。其余按类型与基础样式 → 尺寸与布局 → 内容与结构 → 反馈状态 → 交互状态 → 行为与配置排列。
 
-1. 布局结构优先于视觉状态。
-2. 对布局结构影响越大的越靠前。
-3. 对视觉状态影响越大的越靠前。
-4. 枚举优先于布尔。
-
-常见 Variant Name 优先级：
-
-`size > style > type > width > content > trailing > position > align > count > selection > state > showClear > showHeader > selected > toggled > check > disable`
-
-可以直接根据实际存在的值过滤输出。未列出的 Variant Name，按上述通用原则判断排序。
+`status` 表达反馈，`state` 表达交互或展示，`disabled` 控制可操作性，`selected` 表达选中，`xxxStatus` 按业务生命周期排序。跨端按工作流规定的反馈顺序取已有子集，保留缺省行为和已有独立 `loading` 布尔属性。
 
 ### Variant Values 顺序
 
 Variant Values 分为枚举、布尔和数字。
 
-枚举值排序遵循：
+除反馈与业务生命周期外，枚举值排序遵循以下规则。
 
 1. 若存在 `none`，`none` 放最前，表示无内容/无附加能力的基础状态。
 2. 常规值优先于特殊语义值，例如 `destructive` 放在常规样式之后。
@@ -91,7 +82,7 @@ Variant Values 分为枚举、布尔和数字。
 - `style = ghost, tint, underline, outline, block, light, bordered, fill, destructive`
 - `size = large, medium, small`
 - `type = text, symbol, icon, symbol+text, icon+text`
-- `state = default, normal, hover, activate, active, loading, success, warning, error, disable`
+- `state = default, normal, hover, activate, active`
 - `position = top, left, right, bottom`
 
 数字按从小到大排序。布尔值按 `false, true` 排序。
@@ -105,7 +96,7 @@ Figma Plugin API 会通过 `componentPropertyDefinitions` 暴露 `variantOptions
 1. 先执行所有安全的 API 调整，尤其是 Variant Name 顺序。
 2. 除非用户明确接受组件身份、发布关系和现有实例引用风险，不要为了重排 Variant Values 而重建现有 ComponentSet。
 3. 额外返回一个“需要手动拖拽的 Values”部分，列出所有当前顺序与目标顺序不一致的 ComponentSet / Variant，并给出当前顺序和目标顺序。
-4. 说明这些条目需要手动拖拽，是因为公开 Figma Plugin API 不能安全地原地重排 `variantOptions`。
+4. 若拖动会改变缺省行为，标注暂缓操作并说明风险。其余条目需要手动拖拽，是因为公开 Figma Plugin API 不能安全地原地重排 `variantOptions`。
 
 ## Property 规则
 
