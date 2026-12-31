@@ -61,11 +61,11 @@ window.requestAnimationFrame = (callback) =>
 
 Remove this diagnostic override afterward.
 
-### Test the renderer before reverse-engineering a domain lock
+### Check the renderer before diagnosing content
 
 Set a conspicuous player background color. If the stage changes color, rendering is alive and
 the problem is content, script, visibility, or missing resources. Check network and rendered
-frames before patching suspected anti-debug logic.
+frames. Record external service or authorization requirements separately.
 
 ### Empty frame 1 may be normal
 
@@ -74,7 +74,7 @@ multiple exported frames and timeline actions before concluding that extraction 
 
 ### Disable legacy networking deliberately
 
-For a Ruffle shell, deny networking at the player layer. If a binary patch is required, preserve
+For Ruffle, allow required local resources and deny unintended external requests. If a binary patch is required, preserve
 byte length. Shortening or lengthening a null-terminated ActionScript string can invalidate
 constant indexes, action lengths, and jump offsets. Always patch a copy and assert equal length.
 
@@ -187,42 +187,9 @@ as pixels. Avoid mixing converted and raw coordinates in the same table.
 
 ## 5. Browser and cache behavior
 
-### A fixed file does not update an already-running game instance
-
-An old tab can continue executing the pre-fix script indefinitely. A screenshot from that tab may
-appear to disprove the patch. Change the script or asset query version, expose a build identifier,
-navigate to a unique URL, and verify the loaded build before evaluating behavior.
-
-### Reloading HTML may still retain changed subresources
-
-Version every changed script or binary asset during validation. Confirm the actual request URL and
-HTTP status; do not infer success from the address bar.
-
-### Autoplay failure is not an audio asset failure
-
-Browsers reject audio playback before user interaction. Start music on the first valid input and
-handle rejected play promises without breaking game initialization.
-
-### Manual random play is a weak reproduction loop
-
-Difficulty gates and random maps can make a bug appear fixed simply because the relevant block
-did not spawn. Seed randomness or create a direct simulation fixture that places the required
-blocks, items, and player state.
-
-### Similar motion can still have different rules
-
-Condition order, one-frame boundaries, easing functions, and delayed callbacks are gameplay data.
-For a death tween or rope swing, port the source statement order and timing before tuning by eye.
-Record any smoothing, clamping, elapsed-time cap, or alternate timer as a platform adaptation or
-unresolved approximation; do not present it as original logic.
-
-### Unbounded frame preloads can create random local failures
-
-Starting hundreds of `Image` loads in one `Promise.all` can produce intermittent
-`ERR_CONNECTION_RESET` failures on a simple local HTTP server. If the failed filename changes
-between fresh runs and direct reads return 200, limit the loader to a small worker pool instead of
-adding per-file exceptions. Re-test in at least two fresh browser contexts; a warm cache can hide
-the race.
+For stale scripts, first-frame texture races, bounded image loads, autoplay and standalone
+runtime checks use [the shared browser checks](h5-delivery.md). For simulation timing, seed
+replay and visual evidence see [the shared replay guide](replay.md).
 
 ## 6. Testing and repository hygiene
 

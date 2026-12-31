@@ -1,145 +1,37 @@
-# Conversion Verification
+# 规则来源与分端验收
 
-## Contents
+先记录要保留的行为，交付前按来源、目标和改动范围执行对应检查。原生 H5、Ruffle 和 Android 不要求具备相同的调试接口。证据不足时标出缺口，不能用一张成功启动的截图代替实际操作。
 
-1. Source integrity gate
-2. Extraction quality gate
-3. Asset fidelity gate
-4. Simulation gate
-5. Browser gate
-6. Standalone delivery gate
-7. Completion report
+## 一份跨端对照表
 
-Run every applicable gate. A title screen rendering successfully is not conversion completion.
+每个玩法方法、关键常量、输入路径、计时器、音效、存档和可见状态转换都应能追溯到源数据或观察记录。每行包含原版证据、目标实现、状态、回归用例。按原始版本区分同名方法。下表为填写示例。
 
-## 1. Source integrity gate
+| 原版证据 | 目标行为 | 状态 | 验证 |
+| --- | --- | --- | --- |
+| SWF 的 `SetGame.gJump_EnterFrame`、原参数和逐帧记录 | H5 的 `updateJump` | `exact-port` | 核对每步高度、顶点、落地和触碰顺序 |
+| Android 原弹道和相机轨迹 | H5 在已知状态间插值显示 | `equivalent-platform-adaptation` | 原步终点相同，真实时间、命中、得分与拾取次数不变 |
+| 用户要求提前画出的线不随相机移走 | 独立的屏幕固定模式 | `intentional-divergence` | 原版模式保持可选，固定模式能连续接住，也能画偏落空 |
 
-- Verify every original input is under `swfs/<game>/`.
-- Verify `manifest.json` is valid JSON and lists every runtime resource SWF.
-- Recompute SHA-256 hashes and compare with the manifest.
-- Confirm no original SWF was patched in place.
+只用五种状态。`exact-port` 有数据、边界、判断顺序和时序依据。`equivalent-platform-adaptation` 改变平台实现而保持可观察规则。`intentional-divergence` 有用户或交付目标明确要求的变化。`unresolved-approximation` 仍靠推测或缺少证据。`omitted-original` 原有功能未提供。逐项对照最终实现，条件顺序、计时、动画、碰撞或声音有差异就修复或降级标注。不得用候选结果覆盖基准。
 
-Example:
+## 先核对来源
 
-```bash
-python3 -m json.tool "swfs/$GAME_ID/manifest.json" >/dev/null
-shasum -a 256 "swfs/$GAME_ID"/*.swf
-```
+- 原件按[输入清单](intake.md)复核。Flash 主文件、动态资源 SWF 和 Android 必需 split、OBB 分别核对角色和摘要。复核清单覆盖运行期实际加载的文件。
+- **Flash 原生重写**检查主类方法数、嵌套脚本和按钮动作、数据表、音效、输入与主循环。仍有无效标识符、扁平分派或语义不通时回看 P-code 与不同导出结果。验证子剪辑的帧数、顺序、停帧、注册点和遮罩。
+- **Ruffle 封装**核实随包的播放器、主文件、各资源文件与相对加载路径。确认没有意外联网。记录播放器与原环境的可观察差异，不能仅用同一个播放器作为唯一的独立保真证据。
+- **Android 来源**核实包身份、版本、实际启动分支、引擎和数据来源。测试包与最终签名包分开。仅移植到网页时不要求签发新 APK。
 
-## 2. Extraction quality gate
+## 同一局做三种检查
 
-- Record SWF header facts with `swfhead.py`.
-- Count exported scripts and methods in key classes.
-- Confirm map, item, sound, input, and main-loop classes are present.
-- Search for residual flattened dispatchers and invalid identifiers.
-- Compare conservative and aggressive exports if deobfuscation was required.
-- Inspect P-code when source semantics remain incoherent.
+| 检查 | 怎么验证 | 能抓到的偏差 |
+| --- | --- | --- |
+| 规则 | 固定随机数、时间、输入和关卡。用隔离夹具放置角色、地面和物件，测正好命中、相邻落空、临界时刻、取消和失败。核对动作上限、各难度地图、掉落布局、组合奖励、通关条件、计分与重开。可采样时[逐步对照](replay.md)。 | 总分一样但途中早碰撞，奖励重复发放，随机序列消耗不同 |
+| 输入和进度 | 从用户入口用真实输入完成加载、标题、帮助、连续两次主要动作、特殊机制、暂停恢复、失败、结算、重开及冷启读档。涉及商店时测余额临界、升级、返回与成就。可达到的终局另测。 | 可直接调函数通过，鼠标或触摸仍失败。菜单与实际存档不同步 |
+| 画面与声音 | 在相同逻辑时刻取变换、绘制区域、画面和触发记录。用真实控件点击核对坐标，测冷缓存第一帧、密度变化、长屏、换景、后台切回与音频被拒。对照[图集](hd-assets.md)和[动作](motion.md)。 | 可见像素、命中点错开，首帧缺图，提交正常但具体物体隔步跳动 |
 
-Do not accept an export solely because FFDec exited successfully.
+不能直接采样时保留输入、时间线、画面与分数并说明精度。长局记录覆盖的关卡、稀有机制、样本量、终止原因与未触发状态。达到运行时限不能写成通关。修复前尽量先保留失败样本，复测原故障、反例与相邻状态。
 
-## 3. Asset fidelity gate
+## 交付检查
 
-For each animation family or UI asset:
-
-- verify expected frame count;
-- verify pixel dimensions;
-- compute or inspect alpha bounding boxes;
-- inspect a contact sheet for contaminating layers and clipping;
-- verify frame order and duplicate/held frames against the original timeline;
-- record the draw registration point separately from image dimensions;
-- ensure images and audio needed at runtime live under `h5/<game>/assets/`.
-
-Include targeted regression tests for any asset that previously failed.
-
-## 4. Simulation gate
-
-Test the gameplay model without relying on manual timing:
-
-- every state transition, including cancel/failure paths;
-- fixed-step physics constants and caps;
-- map generation at each difficulty;
-- item placement, scoring, group bonuses, and progression;
-- ground and special collision with positive and nearby-negative cases;
-- death, restart, completion, and persistence;
-- no remote submission when networking is intentionally removed.
-
-Make randomness injectable or seeded. A test fixture must be able to place a player and map block
-at exact coordinates.
-
-Run game-specific checks, for example:
-
-```bash
-node "h5/$GAME_ID/tests/rope.test.cjs"
-node --check "h5/$GAME_ID/game.js"
-git diff --check
-```
-
-Adapt filenames to the game; do not skip equivalent checks because the example differs.
-
-## 5. Browser gate
-
-Start a local server from the repository root:
-
-```bash
-python3 -m http.server 4173 --bind 127.0.0.1
-```
-
-Open `http://127.0.0.1:4173/h5/<game>/` in a fresh-cache browser and verify:
-
-- expected build identifier and versioned script URL;
-- no console errors;
-- no failed image, audio, script, or font requests;
-- no unintended remote network requests;
-- pointer, touch, and keyboard controls as applicable;
-- audio starts after interaction and failure is non-fatal;
-- responsive scaling preserves aspect ratio and input coordinates;
-- hidden/visible tab behavior is acceptable.
-
-Exercise at least these states:
-
-| State | Verify |
-| --- | --- |
-| Load/title | all resources loaded, UI aligned |
-| Help | navigation, text, buttons |
-| Normal play | movement, ground, scrolling, items |
-| Special mechanic | positive hit, miss, release/cancel |
-| Death | animation, sound, score, transition |
-| Restart | state fully reset |
-| Completion | final state and score |
-
-Capture visual evidence for registration or collision fixes. Verify that a hit point coincides with
-the currently visible target, not only a logical object in state.
-
-## 6. Standalone delivery gate
-
-Search runtime files for forbidden dependencies:
-
-```bash
-rg -n 'temp/|swfs/|tools/' "h5/$GAME_ID" \
-  --glob '!README.md' --glob '!tests/**'
-```
-
-The command should return no runtime references. Also verify:
-
-- all paths are relative to `h5/<game>/`;
-- the game works without Ruffle unless Ruffle is the chosen delivery strategy;
-- the game does not require decompiler output;
-- the game still loads after `temp/<game>/` is renamed or absent;
-- README documents controls, run command, tests, and intentional differences;
-- disposable screenshots and reports remain under ignored `temp/`;
-- permanent regression tests remain under `h5/<game>/tests/`.
-
-## 7. Completion report
-
-Report:
-
-- chosen strategy and why;
-- original inputs and verified hashes;
-- final H5 entry URL/path;
-- tests and browser states exercised;
-- intentional deviations from the SWF;
-- remote features removed or retained;
-- known limitations;
-- confirmation that `temp/<game>/` is not required.
-
-If any gate is incomplete, say which one and do not describe the conversion as finished.
+- 最终网页运行相关语法检查、永久测试和[真实浏览器验收](h5-delivery.md)。原生实现能独立运行，Ruffle 封装只依赖声明过的本地运行时与游戏文件。压缩包要从干净目录解压复测。按[Android 发布检查](android-release.md)验证要求交付的 APK。
+- 记录交付策略、原件和版本、最终入口、启动命令、操作、已测状态、已知差异、去除或保留的联网功能、验证环境与限制。游戏 README 或等效交付说明保留复测命令，持久化小型回归用例。未验证的设备、线上版本和功能单列。

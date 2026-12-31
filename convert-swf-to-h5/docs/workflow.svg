@@ -1,55 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
-  <title id="title">SWF-to-H5 conversion</title>
-  <desc id="desc">Preserve the SWF and capture its baseline, inspect scripts and assets, choose native HTML5 or Ruffle, then validate against the original. Fix and retest discrepancies before delivering.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 798" role="img" aria-labelledby="title desc">
+  <title id="title">旧游戏移植 · Flash 与 Android</title>
+  <desc id="desc">先核实原件和范围。诊断、素材和局部修复按需交付。完整游戏可用 Ruffle 封装 SWF，将 Flash 或 Android 逻辑移植到网页，或适配 Android 安装包。共用原版对照和高清检查，失败则修复复测。仅在有授权时发布并核实线上结果。</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <marker id="arrow" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
       <path d="M0 0L10 5L0 10Z" fill="#52606d"/>
     </marker>
   </defs>
   <style>
-    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; text-anchor: middle; fill: #203041; font-size: 14px; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; text-anchor: middle; fill: #203041; font-size: 14px; font-weight: 400; }
     .heading { font-size: 30px; font-weight: 700; }
     .label { font-size: 18px; font-weight: 600; }
-    .edge, .join { fill: none; stroke: #52606d; stroke-width: 2.5; }
+    .edge, .join { fill: none; stroke: #52606d; stroke-width: 2.5; stroke-linejoin: round; }
     .edge { marker-end: url(#arrow); }
-    .input,.step,.choice,.done { stroke-width: 2; }
+    .input,.step,.choice,.done,.stop { stroke-width: 2; }
     .input { fill: #fff; stroke: #9eacb8; }
     .step { fill: #edf6ff; stroke: #287bbb; }
     .choice { fill: #fff7e6; stroke: #c98312; }
     .done { fill: #edf9f1; stroke: #2e8b54; }
+    .stop { fill: #fff0ef; stroke: #c94b43; }
   </style>
-  <rect width="1200" height="750" fill="#f7f9fb"/>
-  <text class="heading" x="600" y="48">SWF-to-H5 conversion</text>
-  <path class="edge" d="M600 150V175"/>
-  <path class="edge" d="M600 245V270"/>
-  <path class="edge" d="M445 315H350V395"/>
-  <path class="edge" d="M755 315H850V395"/>
-  <path class="join" d="M350 465V485H850V465"/>
-  <path class="edge" d="M600 485V510"/>
-  <path class="edge" d="M600 610V665"/>
-  <path class="edge" d="M765 560H1100V210H800"/>
-  <rect class="input" x="400" y="80" width="400" height="70" rx="14"/>
-  <text class="label" x="600" y="109">Preserve the SWF and capture a baseline</text>
-  <text x="600" y="132">Record hashes, metadata and original behavior</text>
-  <rect class="step" x="400" y="175" width="400" height="70" rx="14"/>
-  <text class="label" x="600" y="204">Inspect scripts, timelines and assets</text>
-  <text x="600" y="227">Recover logic and record supporting evidence</text>
-  <path class="choice" d="M600 270L755 315L600 360L445 315Z"/>
-  <text class="label" x="600" y="321">Choose a delivery</text>
-  <text x="289" y="351">Native HTML5</text>
-  <text x="880" y="351">Ruffle</text>
-  <rect class="step" x="180" y="395" width="340" height="70" rx="14"/>
-  <text class="label" x="350" y="424">Port gameplay and prepare assets</text>
-  <text x="350" y="447">Test the simulation and document differences</text>
-  <rect class="step" x="680" y="395" width="340" height="70" rx="14"/>
-  <text class="label" x="850" y="424">Package the SWF with Ruffle</text>
-  <text x="850" y="447">Verify local loading and required resources</text>
-  <path class="choice" d="M600 510L765 560L600 610L435 560Z"/>
-  <text class="label" x="600" y="555">Do the fidelity and</text>
-  <text class="label" x="600" y="578">delivery checks pass?</text>
-  <text x="925" y="550">No, investigate and retest</text>
-  <text x="624" y="640">Yes</text>
-  <rect class="done" x="400" y="665" width="400" height="60" rx="14"/>
-  <text class="label" x="600" y="690">Deliver the browser build</text>
-  <text x="600" y="712">Include the run instructions and verification results</text>
+  <rect width="1200" height="798" fill="#f7f9fb"/>
+  <text class="heading" x="600" y="44">旧游戏移植 · Flash 与 Android</text>
+
+  <path class="edge" d="M600 137V165"/>
+  <path class="edge" d="M814 103H903"/>
+  <path class="edge" d="M430 211H329"/>
+  <path class="join" d="M600 257V279 M194 279H1006"/>
+  <path class="edge" d="M194 279V318"/>
+  <path class="edge" d="M600 279V318"/>
+  <path class="edge" d="M1006 279V318"/>
+  <path class="join" d="M194 390V412H1006V390 M600 390V412"/>
+  <path class="edge" d="M600 412V436"/>
+  <path class="edge" d="M600 504V530"/>
+  <path class="edge" d="M430 578H329"/>
+  <path class="edge" d="M189 544V470H386"/>
+  <path class="edge" d="M600 626V662"/>
+  <path class="edge" d="M430 710H329"/>
+  <path class="edge" d="M770 710H871"/>
+
+  <rect class="input" x="386" y="69" width="428" height="68" rx="14"/>
+  <text class="label" x="600" y="97">核对原件、目标版本和授权</text>
+  <text x="600" y="120">保存文件摘要，确认真正运行的游戏与依赖</text>
+  <text x="858" y="91">受阻</text>
+  <rect class="stop" x="903" y="69" width="254" height="68" rx="14"/>
+  <text class="label" x="1030" y="97">说明缺口与可交付范围</text>
+  <text x="1030" y="120">保留证据，继续可独立完成的部分</text>
+
+  <path class="choice" d="M600 165L770 211L600 257L430 211Z"/>
+  <text class="label" x="600" y="217">需要完整移植吗？</text>
+  <text x="380" y="199">否</text>
+  <rect class="done" x="49" y="177" width="280" height="68" rx="14"/>
+  <text class="label" x="189" y="205">完成所需的专项任务</text>
+  <text x="189" y="228">交付诊断、素材或复测通过的修复</text>
+  <text x="688" y="269">是，按目标分流</text>
+
+  <text x="264" y="304">SWF → Ruffle</text>
+  <text x="704" y="304">SWF 或 Android → H5</text>
+  <text x="1088" y="304">Android → APK</text>
+  <rect class="step" x="35" y="318" width="318" height="72" rx="14"/>
+  <text class="label" x="194" y="347">封装播放器与原 SWF</text>
+  <text x="194" y="371">核查外部资源、加载路径和联网行为</text>
+  <rect class="step" x="423" y="318" width="354" height="72" rx="14"/>
+  <text class="label" x="600" y="347">将单机规则移植到浏览器</text>
+  <text x="600" y="371">复用关卡和时序，适配绘制、输入与存档</text>
+  <rect class="step" x="847" y="318" width="318" height="72" rx="14"/>
+  <text class="label" x="1006" y="347">适配 Android 系统与引擎</text>
+  <text x="1006" y="371">核查架构、长屏、图标、签名与升级</text>
+
+  <rect class="step" x="386" y="436" width="428" height="68" rx="14"/>
+  <text class="label" x="600" y="464">对照原版验证实际玩法与画面</text>
+  <text x="600" y="487">核对回放、真实操作、动作帧率及按需高清化的素材</text>
+  <path class="choice" d="M600 530L770 578L600 626L430 578Z"/>
+  <text class="label" x="600" y="584">最终产物通过验收吗？</text>
+  <text x="380" y="566">否</text>
+  <rect class="step" x="49" y="544" width="280" height="68" rx="14"/>
+  <text class="label" x="189" y="572">修复首个偏差</text>
+  <text x="189" y="595">回到对应实现，保留失败用例</text>
+  <text x="238" y="509">重新验证</text>
+  <text x="621" y="649">是</text>
+
+  <path class="choice" d="M600 662L770 710L600 758L430 710Z"/>
+  <text class="label" x="600" y="716">需要且已授权发布吗？</text>
+  <text x="380" y="698">否</text>
+  <text x="820" y="698">是</text>
+  <rect class="done" x="49" y="676" width="280" height="68" rx="14"/>
+  <text class="label" x="189" y="704">交付本地产物</text>
+  <text x="189" y="727">附使用方法、验证结果和已知差异</text>
+  <rect class="done" x="871" y="676" width="280" height="68" rx="14"/>
+  <text class="label" x="1011" y="704">发布后核对实际入口</text>
+  <text x="1011" y="727">复查版本、升级、存档与可玩性</text>
 </svg>

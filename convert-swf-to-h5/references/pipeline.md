@@ -1,5 +1,11 @@
 # SWF-to-H5 Pipeline
 
+Use this branch for Flash. Apply the shared [intake](intake.md) first, including when the
+movie came from an Android container. Preserve any existing game layout. The examples below
+use [Anti-SWF](https://github.com/AaronXu-Lab/Anti-SWF) conventions. Run them from the game
+repository after confirming each tool exists. The bundled input probe works independently.
+For a narrow extraction or diagnosis, use only the relevant sections.
+
 ## Contents
 
 1. Intake and source preservation
@@ -16,7 +22,9 @@
 
 ## 1. Intake and source preservation
 
-Choose a stable `GAME_ID` and create the standard directories:
+Choose a stable lowercase kebab-case `GAME_ID`. In Anti-SWF keep immutable inputs in
+`swfs/<game>/`, final code and regression tests in `h5/<game>/`, durable findings in `docs/`,
+and disposable work under `temp/<game>/`. Keep vendor tools separate from runtime imports.
 
 ```bash
 GAME_ID="example-game"
@@ -32,12 +40,15 @@ and every supplied resource SWF. Record for each file:
 - known source or acquisition note;
 - whether the file is main, preload, resource, language, or level data.
 
-Store this in `swfs/$GAME_ID/manifest.json`. Recompute hashes before delivery.
+Store these fields in `swfs/$GAME_ID/manifest.json` using the shared relative-path
+[manifest](intake.md). Recheck its hashes before delivery. For asset-only work, deliver
+the requested clean exports with symbol, dimensions, frame order and provenance.
 
 ## 2. Baseline runtime capture
 
-Run the original before reverse engineering it. Prefer a minimal local Ruffle harness with
-networking denied unless networking is itself under investigation.
+Capture an original run where available. Use an isolated local Ruffle harness with outside
+networking denied. Label player/version and distinguish player behavior from native Flash.
+Keep required local resource loads available and inspect failed requests.
 
 Capture at least:
 
@@ -56,15 +67,18 @@ or `h5/$GAME_ID/README.md`.
 
 ## 3. Static inventory
 
-Inspect the header:
+The bundled [game_probe.py](../scripts/game_probe.py) reports stage bounds and top-level tag
+counts. Keep the signed stage origin as well as its dimensions. In Anti-SWF the project tools
+also show the header, exported symbols and tag details.
 
 ```bash
+python3 "$SKILL_DIR/scripts/game_probe.py" "swfs/$GAME_ID/main.swf"
 python3 tools/scripts/swfhead.py "swfs/$GAME_ID/main.swf"
 ```
 
 Record compression (`FWS`, `CWS`, or `ZWS`), SWF version, stage size, frame rate, frame count,
 and ActionScript generation. `DoABC` indicates AS3; `DoAction`/`DoInitAction` indicates
-AS1/AS2.
+AS1/AS2. A missing top-level action tag alone cannot classify the movie.
 
 List top-level tags and exported symbols:
 
@@ -87,7 +101,9 @@ OUT="temp/$GAME_ID/work/extract"
 FFDEC="tools/vendor/ffdec/ffdec.jar"
 ```
 
-Export rendered assets:
+Use a trusted FFDec installation. The project wrapper below is optional outside Anti-SWF.
+If unavailable, use equivalent exports in a local FFDec session. Inspect the supplied project
+scripts before running them. Keep the source movies unchanged.
 
 ```bash
 java -jar "$FFDEC" \
@@ -126,7 +142,7 @@ Search the first source export:
 rg -n '§§push|§§pop|§§constant|invalid_utf8|while\(true\)' "$OUT/source/scripts"
 ```
 
-For AS1/AS2 with flattened control flow, use the repository's conservative wrapper:
+For AS1/AS2 with flattened control flow, Anti-SWF provides a conservative wrapper.
 
 ```bash
 tools/scripts/decompile-as2.sh "$SWF" "$OUT/deob-safe"
@@ -156,9 +172,12 @@ final package must have no Flash runtime.
 
 ### Ruffle shell
 
-Choose when exact fidelity and delivery speed matter more than source-level maintainability.
-Inventory external SWFs and block unintended networking. Keep reusable Ruffle tooling under
-`tools/vendor/`, and package the required Ruffle runtime and SWFs under the game directory.
+Choose when keeping the original movie and using a compatible player meets the delivery goal.
+Inventory external SWFs. Keep reusable tooling under `tools/vendor/`. Package a pinned local
+Ruffle runtime, its required binary resources, and the authorized SWFs under the game directory.
+Resolve dynamic loads from the expected base and deny unrequested external calls. Test actual
+controls, focus, timing, sound and restart. Skip native reconstruction in sections 7–9 unless
+specifically needed. Use [browser delivery](h5-delivery.md) and sections 10–11 below.
 
 ### Asset-only extraction
 
@@ -184,26 +203,10 @@ Before drawing the game, extract a behavioral specification:
 Use named MovieClip markers and placement matrices as authoritative coordinates. Convert all
 twips explicitly. Keep a table mapping original names to H5 names.
 
-### Logic provenance ledger
-
-Create the ledger before implementing gameplay and keep it current:
-
-| H5 area | Original behavior | Evidence | Status | Regression |
-| --- | --- | --- | --- | --- |
-| `updateJump` | `SetGame.gJump_EnterFrame` | AS source + runtime trace | `exact-port` | arc fixture |
-
-Use only these statuses:
-
-- `exact-port`: values, boundary semantics, condition order, and timing are supported by source;
-- `equivalent-platform-adaptation`: the browser mechanism differs but observable rules match;
-- `intentional-divergence`: the user or standalone-runtime requirements explicitly changed it;
-- `unresolved-approximation`: evidence is incomplete or the current behavior is hand-tuned;
-- `omitted-original`: an original feature is not present.
-
-For every H5 gameplay method, constant group, input path, timer, sound trigger, persistence path,
-and visible state transition, name the original method, timeline, button action, tag geometry, or
-runtime capture that supports it. A screenshot resemblance is not enough to mark `exact-port`.
-Keep unresolved entries visible in the game README or a durable audit under `docs/`.
+Use the shared [provenance ledger](verification.md) for each rule, constant, method, input,
+timer, trigger, transition and persistence path. Identify its ActionScript method, timeline,
+button action, tag geometry or baseline capture. Follow the [Flash recovery notes](pitfalls.md)
+when investigating a missing action, suspicious export, blank screen or collision offset.
 
 ## 8. Asset preparation
 
@@ -220,62 +223,30 @@ For every runtime asset:
 Do not infer the registration point as `width / 2, height / 2`. Derive it from shape bounds,
 timeline matrices, marker clips, or differential pixel coordinates.
 
+When scalable shapes or glyphs exist, retain them through the final transform. Preserve
+fill rules, masks, color transforms, blend order and intentional held frames. Use the shared
+[HD and atlas checks](hd-assets.md) for scaling, packing and inspection.
+
 ## 9. Native H5 implementation
 
-Build a self-contained game directory:
-
-```text
-h5/<game>/
-  index.html
-  game.js or src/
-  style.css
-  assets/
-  tests/
-  README.md
-```
-
-Implementation order:
-
-1. Create a DOM-independent simulation module or class.
-2. Port data tables, constants, and random-selection rules without synthesizing replacements.
-3. Port state transitions in the original condition order, including frame boundaries, timers,
-   delays, and easing.
-4. Add collision with the same Flash `hitTest` overload semantics and original marker geometry.
-5. Export the actual animated child timelines and preserve their independent frame counts/rates.
-6. Add deterministic tests for state, timing, collision hits, and nearby misses.
-7. Add Canvas/WebGL rendering with verified registration offsets.
-8. Add input, audio, persistence, responsive scaling, and UI as explicit platform adapters.
-9. Remove or localize remote features and record the resulting intentional divergences.
-
-Use a fixed-step accumulator at the SWF frame rate. Make random selection injectable or
-seedable for tests. Expose a small debug snapshot containing build version, state, player,
-blocks, and active mechanic state.
+Implement the [shared H5 runtime](h5-port.md) using the recovered stage, action order and
+fixed frame interval. Preserve frame labels, easing, scheduled callbacks, child timeline
+clocks and button actions. Distinguish a stopped child from a paused game. Preserve the
+original Flash `hitTest` overload, registration point and full parent matrix chain. Add
+one exact hit and a nearby miss for every changed collision. Attach the browser adapters
+only after testing the simulation and renderer independently.
 
 ## 10. Differential validation
 
-Compare original and H5 at the same logical states, not only on the title screen. Validate:
-
-- sprite placement and animation frames;
-- visible bitmap edges versus collision edges;
-- input timing and state transitions;
-- movement arcs and scroll speed;
-- sound trigger timing;
-- scores, items, difficulty, death, restart, and completion.
-
-Build a failing regression test before fixing a fidelity bug whenever a correct seam exists.
-For visual bugs, capture the actual canvas and compare coordinates or pixels; a state-only test
-cannot catch a draw-anchor mismatch.
-
-Re-audit the provenance ledger after differential validation. Downgrade any entry that only looks
-similar but differs in condition order, timing, collision overload, child animation, or sound
-trigger. Do not close an `unresolved-approximation` by silently accepting the H5 behavior.
+Compare the original timeline and the selected runtime at equivalent phases. For example,
+sample after frame actions on both sides, preserve both delayed effects and repeated frames,
+and use [trace comparison](replay.md) when independent state samples are available. For
+Ruffle or visual-only evidence compare recorded input, event order and rendered frames.
+Audit the ledger against the executable result, including every unresolved approximation.
 
 ## 11. Delivery and cleanup
 
-- Run the full checklist in `verification.md`.
-- Update the root README and the game README.
-- Document intentional differences from the SWF.
-- Confirm all runtime requests stay inside `h5/$GAME_ID/`.
-- Confirm no runtime file references `temp/`, `swfs/`, or `tools/`.
-- Keep permanent tests in H5; leave disposable outputs under ignored `temp/`.
-- Verify the game after renaming or temporarily making `temp/$GAME_ID/` unavailable.
+Use [verification](verification.md) and [browser delivery](h5-delivery.md). In Anti-SWF,
+preserve the game README and root game index, keep permanent tests under
+`h5/<game>/tests/` and leave disposable exports in the ignored workspace. A clean delivery
+copy must run with no access to `swfs/`, `tools/` or `temp/`.
