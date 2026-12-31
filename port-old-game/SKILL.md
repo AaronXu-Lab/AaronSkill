@@ -1,15 +1,15 @@
 ---
-name: convert-swf-to-h5
+name: port-old-game
 description: "移植用户提供的旧游戏。将 Flash SWF 或 Android APK 转成可验证的 HTML5 游戏，封装 Ruffle，或把老安卓游戏适配现代 Android／ARM64。也用于恢复游戏素材、高清重绘和排查移植后的玩法、输入、画面、帧率或存档差异。"
 metadata:
-  version: "1.1.0"
+  version: "2.0.0"
   author: "aaron_xu"
   creation_context: "源于 Anti-SWF 的 Flash 游戏移植与旧 Android 游戏适配实践。两类游戏共享原版对照、网页实现、素材高清化与交付验证。"
 ---
 
 # 旧游戏移植 · Flash 与 Android
 
-按[移植工作流](references/workflow.md)确定原件、目标和验收范围。沿用 `convert-swf-to-h5` 安装名，Android 移植能力已合并在这里。普通网站调试、新游戏开发和通用图片放大不属于本技能。
+按[移植工作流](references/workflow.md)确定原件、目标和验收范围。普通网站调试、新游戏开发和通用图片放大不属于本技能。
 
 | 当前需求 | 按需查阅 |
 | --- | --- |

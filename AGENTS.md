@@ -41,7 +41,7 @@
 ## 当前分类基线
 
 - 元 Skill：`aw-meta-skill`
-- 工具类：`aw-logo-asset-cook`、`aw-mail-read-later`、`aw-tiered-task-dispatch`、`convert-swf-to-h5`、`rewrite-like-aaron`
+- 工具类：`aw-logo-asset-cook`、`aw-mail-read-later`、`aw-tiered-task-dispatch`、`port-old-game`、`rewrite-like-aaron`
 - 资源获取：`aw-comic-dossier-packer`、`aw-logo-finder`
 - 设计 · 支撑：`aw-design-md-author`、`aw-design-token-consistency-auditor`、`mg-import-fix`
 - 设计 · Agent：已移出本仓库，在独立仓库中继续开发。

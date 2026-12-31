@@ -13,7 +13,7 @@ import zlib
 from pathlib import Path
 from zipfile import ZipFile
 
-SCRIPTS = Path(__file__).resolve().parents[1] / "convert-swf-to-h5" / "scripts"
+SCRIPTS = Path(__file__).resolve().parents[1] / "port-old-game" / "scripts"
 
 
 def movie(kind=b"FWS", actions=True):

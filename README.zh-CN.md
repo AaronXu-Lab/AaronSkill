@@ -88,7 +88,7 @@ python3 link-skills.py --target ~/.codex/skills
 | [`aw-logo-asset-cook`](./aw-logo-asset-cook/) | `1.4.0` | 整理 SVG 资源组或经评估重绘的图片，生成基础资源与经验证的平台图标，同一场景保持统一构图 | 仅使用明确输入；留白和补色分别授权；临时生成验证后才替换受管文件 |
 | [`aw-mail-read-later`](./aw-mail-read-later/) | `1.1.1` | 从 Outlook 的 `Read Later` 文件夹推荐、阅读、总结或翻译一项内容 | 手动一次处理一项；归档或移除邮件前必须得到用户确认 |
 | [`aw-tiered-task-dispatch`](./aw-tiered-task-dispatch/) | `1.9.0` | 主会话直接完成只读研究，在 Codex 或 Claude 按剩余不确定性、影响范围与协调复杂度派发实施任务 | 已定局部执行低档，实质设计或协调中档；关键方案先澄清，历史只加权；模型按系列最新可用解析，用户指定优先；执行会话独立校验且互不通信；三档使用独立分支/worktree 与端口，完整需求 rebase 后持仓库锁一次本地合入；主会话派发即结束，执行会话自行验证、整合与回报 |
-| [`convert-swf-to-h5`](./convert-swf-to-h5/) | `1.1.0` | 将 Flash 或 Android 旧游戏移植为 H5，用 Ruffle 封装 SWF，或将旧 APK 适配现代 Android 与 ARM64 | 使用有权移植的原件，共用回放、输入和高清素材检查，按指定交付端分别验证 |
+| [`port-old-game`](./port-old-game/) | `2.0.0` | 将 Flash 或 Android 旧游戏移植为 H5，用 Ruffle 封装 SWF，或将旧 APK 适配现代 Android 与 ARM64 | 使用有权移植的原件，共用回放、输入和高清素材检查，按指定交付端分别验证 |
 | [`rewrite-like-aaron`](./rewrite-like-aaron/) | `1.1.1` | 将 AI 中文草稿改写为 Aaron 当前的博客文风 | 保留事实与立场；限制口头禅、反问和中英混写的表面模仿 |
 
 ### 资源获取
